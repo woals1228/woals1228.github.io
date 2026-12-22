@@ -500,7 +500,7 @@
       "id": "fe-18",
       "certId": "fire-protection-electrical-engineer",
       "subject": "소방전기시설의 구조 및 원리",
-      "topic": "소방전기시설의 구조 및 원리 > 비상방송설비 > 확성기",
+      "topic": "소방전기시설 및 화재안전성능기준·화재안전기술기준 > 비상방송설비 > 확성기",
       "difficulty": 2,
       "question": "비상방송설비의 화재안전기술기준(NFTC 202)상 확성기의 음성입력 기준으로 옳은 것은?",
       "options": [
@@ -529,7 +529,7 @@
       "id": "fe-19",
       "certId": "fire-protection-electrical-engineer",
       "subject": "소방전기시설의 구조 및 원리",
-      "topic": "소방전기시설의 구조 및 원리 > 자동화재탐지설비 > 발신기",
+      "topic": "소방전기시설 및 화재안전성능기준·화재안전기술기준 > 자동화재탐지설비 > 발신기",
       "difficulty": 2,
       "question": "자동화재탐지설비 및 시각경보장치의 화재안전기술기준(NFTC 203)상 발신기의 설치 기준으로 옳은 것은?",
       "options": [
@@ -558,7 +558,7 @@
       "id": "fe-20",
       "certId": "fire-protection-electrical-engineer",
       "subject": "소방전기시설의 구조 및 원리",
-      "topic": "소방전기시설의 구조 및 원리 > 자동화재탐지설비 > 감지기",
+      "topic": "소방전기시설 및 화재안전성능기준·화재안전기술기준 > 자동화재탐지설비 > 감지기",
       "difficulty": 1,
       "question": "자동화재탐지설비의 감지기 중 정온식 감지기에 대한 설명으로 옳은 것은?",
       "options": [
