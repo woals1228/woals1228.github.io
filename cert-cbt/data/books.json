@@ -1,0 +1,706 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-20",
+  "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "matchingPolicy": "종목별 교재 카드 중 약점 과목(subjects에 포함)과 일치하는 카드를 우선 배치하고, 없으면 종목 대표(subjects에 '*') 카드를 노출한다. items[].coupangUrl에 파트너스 발급 딥링크를 넣으면 해당 링크로 연결하고, 비어 있으면 keyword를 이용한 쿠팡 검색 URL로 연결한다.",
+  "items": [
+    {
+      "id": "info-general-1",
+      "certId": "info-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 정보처리기사 필기 기출문제집",
+      "subtitle": "2027 출제기준(4과목 80문항) 반영 기출·예상문제집",
+      "keyword": "2027 정보처리기사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "info-general-2",
+      "certId": "info-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "단기 완성",
+      "title": "2027 정보처리기사 필기 한권으로 끝내기",
+      "subtitle": "이론 요약 + 기출 + 모의고사 구성",
+      "keyword": "2027 정보처리기사 필기 한권으로 끝내기",
+      "coupangUrl": ""
+    },
+    {
+      "id": "info-subject-db",
+      "certId": "info-engineer",
+      "subjects": [
+        "데이터베이스 구축"
+      ],
+      "tag": "약점 과목",
+      "title": "정보처리기사 데이터베이스 구축 집중 교재",
+      "subtitle": "SQL·정규화·트랜잭션 약점 보강용",
+      "keyword": "정보처리기사 데이터베이스 구축",
+      "coupangUrl": ""
+    },
+    {
+      "id": "info-subject-dev",
+      "certId": "info-engineer",
+      "subjects": [
+        "소프트웨어 개발"
+      ],
+      "tag": "개정 과목",
+      "title": "정보처리기사 소프트웨어 개발 집중 교재",
+      "subtitle": "설계+개발 통합 과목 대비",
+      "keyword": "정보처리기사 소프트웨어 개발",
+      "coupangUrl": ""
+    },
+    {
+      "id": "info-subject-lang",
+      "certId": "info-engineer",
+      "subjects": [
+        "프로그래밍 언어 활용"
+      ],
+      "tag": "약점 과목",
+      "title": "정보처리기사 프로그래밍 언어 활용 집중 교재",
+      "subtitle": "C·Java·Python 문법과 운영체제·네트워크",
+      "keyword": "정보처리기사 프로그래밍 언어 활용",
+      "coupangUrl": ""
+    },
+    {
+      "id": "info-subject-ism",
+      "certId": "info-engineer",
+      "subjects": [
+        "정보시스템 구축관리"
+      ],
+      "tag": "약점 과목",
+      "title": "정보처리기사 정보시스템 구축관리 집중 교재",
+      "subtitle": "보안·암호·IT 신기술 정리",
+      "keyword": "정보처리기사 정보시스템 구축관리",
+      "coupangUrl": ""
+    },
+    {
+      "id": "elec-general-1",
+      "certId": "electrical-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 전기기사 필기 기출문제집",
+      "subtitle": "5과목 100문항 실전 대비",
+      "keyword": "2027 전기기사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "elec-general-2",
+      "certId": "electrical-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "이론 정리",
+      "title": "전기기사 필기 핵심 요약집",
+      "subtitle": "과목별 핵심 공식·이론 압축 정리",
+      "keyword": "전기기사 필기 핵심 요약집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "elec-subject-circuit",
+      "certId": "electrical-engineer",
+      "subjects": [
+        "회로이론 및 제어공학"
+      ],
+      "tag": "약점 과목",
+      "title": "전기기사 회로이론 및 제어공학 집중 교재",
+      "subtitle": "회로 계산·라플라스·안정도 집중",
+      "keyword": "전기기사 회로이론 제어공학",
+      "coupangUrl": ""
+    },
+    {
+      "id": "elec-subject-magnet",
+      "certId": "electrical-engineer",
+      "subjects": [
+        "전기자기학"
+      ],
+      "tag": "약점 과목",
+      "title": "전기기사 전기자기학 집중 교재",
+      "subtitle": "정전계·자계·전자계 핵심 정리",
+      "keyword": "전기기사 전기자기학",
+      "coupangUrl": ""
+    },
+    {
+      "id": "elec-subject-power",
+      "certId": "electrical-engineer",
+      "subjects": [
+        "전력공학"
+      ],
+      "tag": "약점 과목",
+      "title": "전기기사 전력공학 집중 교재",
+      "subtitle": "송전·변전·고장계산 집중",
+      "keyword": "전기기사 전력공학",
+      "coupangUrl": ""
+    },
+    {
+      "id": "elec-subject-machine",
+      "certId": "electrical-engineer",
+      "subjects": [
+        "전기기기"
+      ],
+      "tag": "약점 과목",
+      "title": "전기기사 전기기기 집중 교재",
+      "subtitle": "직류기·동기기·유도전동기·변압기",
+      "keyword": "전기기사 전기기기",
+      "coupangUrl": ""
+    },
+    {
+      "id": "elec-subject-kec",
+      "certId": "electrical-engineer",
+      "subjects": [
+        "전기설비기술기준"
+      ],
+      "tag": "법규·기준",
+      "title": "전기기사 전기설비기술기준 KEC 요약집",
+      "subtitle": "한국전기설비규정 최신 기준 대비",
+      "keyword": "전기기사 전기설비기술기준 KEC",
+      "coupangUrl": ""
+    },
+    {
+      "id": "safety-general-1",
+      "certId": "industrial-safety-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 산업안전기사 필기 기출문제집",
+      "subtitle": "2027 출제기준(5과목 100문항) 반영",
+      "keyword": "2027 산업안전기사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "safety-general-2",
+      "certId": "industrial-safety-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "단기 완성",
+      "title": "2027 산업안전기사 필기 한권으로 끝내기",
+      "subtitle": "전기·화학 설비 통합 과목 대비",
+      "keyword": "2027 산업안전기사 필기 한권",
+      "coupangUrl": ""
+    },
+    {
+      "id": "safety-subject-elec-chem",
+      "certId": "industrial-safety-engineer",
+      "subjects": [
+        "전기 및 화학 설비 안전관리"
+      ],
+      "tag": "개정 과목",
+      "title": "산업안전기사 전기 및 화학 설비 안전관리 집중 교재",
+      "subtitle": "2027년 통합 과목 대비",
+      "keyword": "산업안전기사 전기 화학 설비 안전관리",
+      "coupangUrl": ""
+    },
+    {
+      "id": "safety-subject-machine",
+      "certId": "industrial-safety-engineer",
+      "subjects": [
+        "기계·기구 및 설비 안전 관리"
+      ],
+      "tag": "약점 과목",
+      "title": "산업안전기사 기계·기구 및 설비 안전관리 집중 교재",
+      "subtitle": "프레스·연삭기·양중기 방호장치 정리",
+      "keyword": "산업안전기사 기계 안전관리",
+      "coupangUrl": ""
+    },
+    {
+      "id": "safety-subject-human",
+      "certId": "industrial-safety-engineer",
+      "subjects": [
+        "인간공학 및 위험성 평가·관리"
+      ],
+      "tag": "약점 과목",
+      "title": "산업안전기사 인간공학 및 위험성평가 집중 교재",
+      "subtitle": "인간공학·위험성평가 핵심 정리",
+      "keyword": "산업안전기사 인간공학 위험성평가",
+      "coupangUrl": ""
+    },
+    {
+      "id": "safety-subject-education",
+      "certId": "industrial-safety-engineer",
+      "subjects": [
+        "산업재해 예방 및 안전보건교육"
+      ],
+      "tag": "약점 과목",
+      "title": "산업안전기사 안전보건교육·법규 집중 교재",
+      "subtitle": "재해예방 이론과 산업안전보건법",
+      "keyword": "산업안전기사 안전보건교육",
+      "coupangUrl": ""
+    },
+    {
+      "id": "safety-subject-construction",
+      "certId": "industrial-safety-engineer",
+      "subjects": [
+        "건설공사 안전 관리"
+      ],
+      "tag": "약점 과목",
+      "title": "산업안전기사 건설공사 안전관리 집중 교재",
+      "subtitle": "가설시설·건설장비 안전수칙",
+      "keyword": "산업안전기사 건설안전",
+      "coupangUrl": ""
+    },
+    {
+      "id": "disaster-general-1",
+      "certId": "disaster-prevention-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 방재기사 필기 기출문제집",
+      "subtitle": "2027 출제기준(4과목 80문항) 반영",
+      "keyword": "2027 방재기사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "disaster-general-2",
+      "certId": "disaster-prevention-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "이론 정리",
+      "title": "방재기사 필기 핵심 이론 요약",
+      "subtitle": "재난관리·방재시설·재해분석·재해대책",
+      "keyword": "방재기사 필기 이론 요약",
+      "coupangUrl": ""
+    },
+    {
+      "id": "disaster-subject-analysis",
+      "certId": "disaster-prevention-engineer",
+      "subjects": [
+        "재해분석"
+      ],
+      "tag": "약점 과목",
+      "title": "방재기사 재해분석 계산문제 집중 교재",
+      "subtitle": "빈도분석·합리식·사면안정 계산 정리",
+      "keyword": "방재기사 재해분석",
+      "coupangUrl": ""
+    },
+    {
+      "id": "disaster-subject-management",
+      "certId": "disaster-prevention-engineer",
+      "subjects": [
+        "재난관리"
+      ],
+      "tag": "약점 과목",
+      "title": "방재기사 재난관리·관계법령 요약 교재",
+      "subtitle": "재난 및 안전관리 기본법·위기경보",
+      "keyword": "방재기사 재난관리",
+      "coupangUrl": ""
+    },
+    {
+      "id": "disaster-subject-facility",
+      "certId": "disaster-prevention-engineer",
+      "subjects": [
+        "방재시설"
+      ],
+      "tag": "약점 과목",
+      "title": "방재기사 방재시설 집중 교재",
+      "subtitle": "하천·내수·사면·토사·해안 방재시설",
+      "keyword": "방재기사 방재시설",
+      "coupangUrl": ""
+    },
+    {
+      "id": "disaster-subject-measures",
+      "certId": "disaster-prevention-engineer",
+      "subjects": [
+        "재해대책"
+      ],
+      "tag": "약점 과목",
+      "title": "방재기사 재해대책 집중 교재",
+      "subtitle": "침수흔적도·재해정보지도·비구조적 대책",
+      "keyword": "방재기사 재해대책",
+      "coupangUrl": ""
+    },
+    {
+      "id": "forklift-general-1",
+      "certId": "forklift-operator",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 지게차운전기능사 필기 기출문제집",
+      "subtitle": "9개 주요항목 맞춤 정리",
+      "keyword": "지게차운전기능사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "forklift-general-2",
+      "certId": "forklift-operator",
+      "subjects": [
+        "*"
+      ],
+      "tag": "모의고사",
+      "title": "지게차운전기능사 CBT 모의고사 총정리",
+      "subtitle": "실전 60문항 타이머 연습",
+      "keyword": "지게차운전기능사 CBT 모의고사",
+      "coupangUrl": ""
+    },
+    {
+      "id": "forklift-general-3",
+      "certId": "forklift-operator",
+      "subjects": [
+        "*"
+      ],
+      "tag": "핵심 요약",
+      "title": "지게차운전기능사 장비구조·안전관리 핵심",
+      "subtitle": "유압·주행장치·안전수칙 압축 정리",
+      "keyword": "지게차운전기능사 장비구조 안전관리",
+      "coupangUrl": ""
+    },
+    {
+      "id": "csafety-general-1",
+      "certId": "construction-safety-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 건설안전기사 필기 기출문제집",
+      "subtitle": "2026~2030 출제기준(5과목 100문항) 반영",
+      "keyword": "2027 건설안전기사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "csafety-general-2",
+      "certId": "construction-safety-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "단기 완성",
+      "title": "2027 건설안전기사 필기 한권으로 끝내기",
+      "subtitle": "산업재해 예방·인간공학·건설재료·건설시공·건설공사 안전관리",
+      "keyword": "2027 건설안전기사 필기 한권",
+      "coupangUrl": ""
+    },
+    {
+      "id": "csafety-subject-construction",
+      "certId": "construction-safety-engineer",
+      "subjects": [
+        "건설시공"
+      ],
+      "tag": "약점 과목",
+      "title": "건설안전기사 건설시공·건설재료 집중 교재",
+      "subtitle": "가설·토공·기초·철근콘크리트·철골·해체공사 정리",
+      "keyword": "건설안전기사 건설시공 건설재료",
+      "coupangUrl": ""
+    },
+    {
+      "id": "fireelec-general-1",
+      "certId": "fire-protection-electrical-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 소방설비기사(전기분야) 필기 기출문제집",
+      "subtitle": "4과목 80문항·2시간 실전 대비",
+      "keyword": "2027 소방설비기사 전기분야 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "fireelec-general-2",
+      "certId": "fire-protection-electrical-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "이론 정리",
+      "title": "소방설비기사(전기분야) 필기 핵심 요약집",
+      "subtitle": "소방원론·소방전기일반·소방관계법규·소방전기시설",
+      "keyword": "소방설비기사 전기분야 필기 핵심요약",
+      "coupangUrl": ""
+    },
+    {
+      "id": "fireelec-subject-facility",
+      "certId": "fire-protection-electrical-engineer",
+      "subjects": [
+        "소방전기시설의 구조 및 원리"
+      ],
+      "tag": "약점 과목",
+      "title": "소방설비기사(전기분야) 소방전기시설의 구조 및 원리 집중 교재",
+      "subtitle": "자동화재탐지설비·경보설비·유도등·비상콘센트",
+      "keyword": "소방설비기사 전기분야 소방전기시설 구조 원리",
+      "coupangUrl": ""
+    },
+    {
+      "id": "firemech-general-1",
+      "certId": "fire-protection-mechanical-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 소방설비기사(기계분야) 필기 기출문제집",
+      "subtitle": "4과목 80문항·2시간 실전 대비",
+      "keyword": "2027 소방설비기사 기계분야 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "firemech-general-2",
+      "certId": "fire-protection-mechanical-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "이론 정리",
+      "title": "소방설비기사(기계분야) 필기 핵심 요약집",
+      "subtitle": "소방원론·소방유체역학·소방관계법규·소방기계시설",
+      "keyword": "소방설비기사 기계분야 필기 핵심요약",
+      "coupangUrl": ""
+    },
+    {
+      "id": "firemech-subject-fluid",
+      "certId": "fire-protection-mechanical-engineer",
+      "subjects": [
+        "소방유체역학"
+      ],
+      "tag": "약점 과목",
+      "title": "소방설비기사(기계분야) 소방유체역학 집중 교재",
+      "subtitle": "베르누이·연속방정식·마찰손실 계산 집중",
+      "keyword": "소방설비기사 기계분야 소방유체역학",
+      "coupangUrl": ""
+    },
+    {
+      "id": "arch-general-1",
+      "certId": "architectural-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 건축기사 필기 기출문제집",
+      "subtitle": "2027~2031 출제기준(4과목 80문항) 반영",
+      "keyword": "2027 건축기사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "arch-general-2",
+      "certId": "architectural-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "단기 완성",
+      "title": "2027 건축기사 필기 한권으로 끝내기",
+      "subtitle": "건축계획 및 설계·건축시공·건축구조·건축설비",
+      "keyword": "2027 건축기사 필기 한권",
+      "coupangUrl": ""
+    },
+    {
+      "id": "arch-subject-plan",
+      "certId": "architectural-engineer",
+      "subjects": [
+        "건축계획 및 설계"
+      ],
+      "tag": "개정 과목",
+      "title": "건축기사 건축계획 및 설계 집중 교재",
+      "subtitle": "건축계획·건축사·건축법령·도면 해석 통합 대비",
+      "keyword": "건축기사 건축계획 및 설계",
+      "coupangUrl": ""
+    },
+    {
+      "id": "civil-general-1",
+      "certId": "civil-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 토목기사 필기 기출문제집",
+      "subtitle": "6과목 120문항·3시간 실전 대비",
+      "keyword": "2027 토목기사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "civil-general-2",
+      "certId": "civil-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "이론 정리",
+      "title": "토목기사 필기 핵심 요약집",
+      "subtitle": "응용역학·측량학·수리학·토질·상하수도 압축 정리",
+      "keyword": "토목기사 필기 핵심 요약집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "civil-subject-mechanics",
+      "certId": "civil-engineer",
+      "subjects": [
+        "응용역학",
+        "수리학 및 수문학"
+      ],
+      "tag": "약점 과목",
+      "title": "토목기사 응용역학·수리학 집중 교재",
+      "subtitle": "단면 성질·보의 처짐·관수로·수문 계산 집중",
+      "keyword": "토목기사 응용역학 수리학",
+      "coupangUrl": ""
+    },
+    {
+      "id": "hazmat-general-1",
+      "certId": "hazardous-materials-industrial-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 위험물산업기사 필기 기출문제집",
+      "subtitle": "2025~2029 출제기준(3과목 60문항) 반영",
+      "keyword": "2027 위험물산업기사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "hazmat-general-2",
+      "certId": "hazardous-materials-industrial-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "이론 정리",
+      "title": "위험물산업기사 필기 핵심 이론 요약",
+      "subtitle": "물질의 물리·화학적 성질·화재예방·위험물 성상 및 취급",
+      "keyword": "위험물산업기사 필기 이론 요약",
+      "coupangUrl": ""
+    },
+    {
+      "id": "hazmat-subject-property",
+      "certId": "hazardous-materials-industrial-engineer",
+      "subjects": [
+        "위험물 성상 및 취급"
+      ],
+      "tag": "약점 과목",
+      "title": "위험물산업기사 위험물 성상 및 취급 집중 교재",
+      "subtitle": "제1류~제6류 성상·저장·취급 기준 정리",
+      "keyword": "위험물산업기사 위험물 성상 및 취급",
+      "coupangUrl": ""
+    },
+    {
+      "id": "bigdata-general-1",
+      "certId": "bigdata-analysis-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 빅데이터분석기사 필기 기출문제집",
+      "subtitle": "2027~2030 개정 출제기준(4과목 80문항) 반영",
+      "keyword": "2027 빅데이터분석기사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "bigdata-general-2",
+      "certId": "bigdata-analysis-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "단기 완성",
+      "title": "빅데이터분석기사 필기 한권으로 끝내기",
+      "subtitle": "분석 기획·탐색·모델링·결과 해석 이론+문제",
+      "keyword": "빅데이터분석기사 필기 한권",
+      "coupangUrl": ""
+    },
+    {
+      "id": "bigdata-subject-modeling",
+      "certId": "bigdata-analysis-engineer",
+      "subjects": [
+        "빅데이터 모델링"
+      ],
+      "tag": "약점 과목",
+      "title": "빅데이터분석기사 빅데이터 모델링 집중 교재",
+      "subtitle": "주성분분석·회귀·분류·앙상블 기초 분석기법",
+      "keyword": "빅데이터분석기사 빅데이터 모델링",
+      "coupangUrl": ""
+    },
+    {
+      "id": "air-general-1",
+      "certId": "air-environment-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 대기환경기사 필기 기출문제집",
+      "subtitle": "2026~2030 출제기준(4과목 80문항) 반영",
+      "keyword": "2027 대기환경기사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "air-general-2",
+      "certId": "air-environment-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "이론 정리",
+      "title": "대기환경기사 필기 핵심 요약집",
+      "subtitle": "대기환경관리·연소공학·방지기술·공정시험기준",
+      "keyword": "대기환경기사 필기 핵심 요약집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "air-subject-prevention",
+      "certId": "air-environment-engineer",
+      "subjects": [
+        "대기오염방지기술",
+        "연소공학"
+      ],
+      "tag": "약점 과목",
+      "title": "대기환경기사 연소공학·대기오염방지기술 집중 교재",
+      "subtitle": "연소 계산·집진설비·유해가스 처리설비 정리",
+      "keyword": "대기환경기사 연소공학 대기오염방지기술",
+      "coupangUrl": ""
+    },
+    {
+      "id": "excavator-general-1",
+      "certId": "excavator-operator",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 굴착기운전기능사 필기 기출문제집",
+      "subtitle": "6개 주요항목 60문항 맞춤 정리",
+      "keyword": "굴착기운전기능사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "excavator-general-2",
+      "certId": "excavator-operator",
+      "subjects": [
+        "*"
+      ],
+      "tag": "실기 대비",
+      "title": "굴착기운전기능사 실기 코스운전·굴착작업 총정리",
+      "subtitle": "작업형 6분·실격 기준·장비 점검 핵심",
+      "keyword": "굴착기운전기능사 실기 코스운전 굴착작업",
+      "coupangUrl": ""
+    },
+    {
+      "id": "kcook-general-1",
+      "certId": "korean-cuisine-craftsman",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 한식조리기능사 필기 기출문제집",
+      "subtitle": "2026~2028 출제기준 16개 주요항목 반영",
+      "keyword": "2027 한식조리기능사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "kcook-general-2",
+      "certId": "korean-cuisine-craftsman",
+      "subjects": [
+        "*"
+      ],
+      "tag": "핵심 요약",
+      "title": "한식조리기능사 필기 위생·재료·조리 핵심요약",
+      "subtitle": "위생관리·재료관리·한식 메뉴별 조리 압축 정리",
+      "keyword": "한식조리기능사 필기 핵심요약",
+      "coupangUrl": ""
+    },
+    {
+      "id": "kcook-general-3",
+      "certId": "korean-cuisine-craftsman",
+      "subjects": [
+        "*"
+      ],
+      "tag": "실기 대비",
+      "title": "한식조리기능사 실기 기본 품목 총정리",
+      "subtitle": "작업형 70분 대비 조리 순서·위생 관리",
+      "keyword": "한식조리기능사 실기 품목",
+      "coupangUrl": ""
+    }
+  ]
+}
