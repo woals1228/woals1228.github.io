@@ -14,7 +14,7 @@ ID_RE = re.compile(r"^[a-z]{2}-\d{2}$")
 MIN_PER_CERT = 10
 MIN_PER_SUBJECT = 2
 EXPECTED_CERT_COUNT = 15
-MIN_TOTAL_QUESTIONS = 140
+MIN_TOTAL_QUESTIONS = 300
 ALLOWED_CATEGORIES = ["IT·데이터", "전기·설비", "안전·소방·방재", "건설·토목·환경", "기계·중장비", "생활·조리"]
 
 

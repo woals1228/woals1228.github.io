@@ -124,7 +124,7 @@ def verify_home(pg, base: str) -> None:
     check(pg.locator(".ad-placeholder[data-ad-key='homeBottom']").count() == 1, "홈 하단 애드센스 슬롯 자리(homeBottom)")
     check(pg.locator("#navWrongBadge").is_hidden(), "오답 0개일 때 배지 숨김")
     hero = pg.locator(".hero-stats").inner_text()
-    check("15종목" in hero and "162문항" in hero, f"히어로 통계에 15종목·162문항 표시 ({hero.replace(chr(10), ' ')})")
+    check("15종목" in hero and "302문항" in hero, f"히어로 통계에 15종목·302문항 표시 ({hero.replace(chr(10), ' ')})")
     check("15개 국가기술자격" in pg.locator(".hero h1").inner_text(), "히어로 제목에 15개 종목 표시")
     shot(pg, "01-home-desktop.png")
     shot(pg, "01b-home-desktop-full.png", full_page=True)
@@ -308,6 +308,21 @@ def verify_cert_pages(pg, base: str) -> None:
         check(pg.locator(".topic-chips .chip").count() == n_topics, f"[{cid}] 출제기준 주요항목 {n_topics}개 표시")
         check(fact in pg.locator(".cert-hero-facts").inner_text(), f"[{cid}] 합격기준 문구 '{fact}'")
 
+    # 2026-12-22 문항 확충: 종목별 문항 뱅크·화면 표기 확인
+    total_loaded = pg.evaluate("() => Object.values(window.__CERT_CBT_DATA__.questions).reduce((a, b) => a + b.length, 0)")
+    check(total_loaded == 302, f"전체 문항 뱅크 302문항 로드 (실제 {total_loaded})")
+    expanded = {
+        "info-engineer": 37, "electrical-engineer": 37, "industrial-safety-engineer": 37,
+        "disaster-prevention-engineer": 37, "architectural-engineer": 30,
+        "fire-protection-electrical-engineer": 20, "fire-protection-mechanical-engineer": 20,
+    }
+    for cid, n in expanded.items():
+        hash_to(pg, "#/cert/" + cid, ".cert-hero")
+        loaded = pg.evaluate("(id) => window.__CERT_CBT_DATA__.questions[id].length", cid)
+        check(loaded == n, f"[{cid}] 문항 뱅크 {n}문항 로드 (실제 {loaded})")
+        app_text = pg.locator("#app").inner_text()
+        check(f"자체 제작 {n}문항" in app_text, f"[{cid}] 종목 화면에 '자체 제작 {n}문항' 표시")
+
 
 def verify_info_exam(pg, base: str) -> None:
     section("4. 실전 모드 풀이 (정보처리기사 · 타이머 · 답안표 · 제출 · 채점)")
@@ -316,7 +331,7 @@ def verify_info_exam(pg, base: str) -> None:
     pg.wait_for_selector(".q-panel")
     check(pg.evaluate("location.hash") == "#/exam", "시험 시작 시 #/exam 라우트로 이동")
     check("실전 모드" in pg.locator(".exam-top").inner_text(), "상단 바에 '실전 모드' 표시")
-    check("문제 1 / 12" in pg.locator(".q-count").inner_text().replace("\n", " "), "진행 표시 '문제 1 / 12'")
+    check("문제 1 / 37" in pg.locator(".q-count").inner_text().replace("\n", " "), "진행 표시 '문제 1 / 37'")
     check("생성(Creational)" in pg.locator(".q-title").inner_text(), "1번 문항(디자인 패턴) 표시")
     check(pg.locator(".q-panel button[data-action='select-option']").count() == 4, "보기 4개 렌더링")
     t1 = pg.locator("#timerText").inner_text()
@@ -327,7 +342,7 @@ def verify_info_exam(pg, base: str) -> None:
     t2 = pg.locator("#timerText").inner_text()
     check(t1 != t2 and t1 != "00:00", f"타이머 카운트다운 동작 ({t1} → {t2})")
     check(pg.locator(".tabbar").is_hidden() and pg.locator(".topbar").is_hidden(), "응시 중 탭바·상단바 숨김")
-    check(pg.locator(".exam-side .sheet-cell").count() == 12, "데스크톱 사이드바 답안표 12칸")
+    check(pg.locator(".exam-side .sheet-cell").count() == 37, "데스크톱 사이드바 답안표 37칸")
 
     # 검토 표시
     pg.locator("button[data-action='toggle-flag']").click()
@@ -337,31 +352,31 @@ def verify_info_exam(pg, base: str) -> None:
     # 답안표 모달 → 이동
     pg.locator(".exam-nav button[data-action='toggle-sheet']").click()
     pg.wait_for_selector("[data-modal='sheet']")
-    check(pg.locator("[data-modal='sheet'] .sheet-cell").count() == 12, "답안표 모달 12칸")
+    check(pg.locator("[data-modal='sheet'] .sheet-cell").count() == 37, "답안표 모달 37칸")
     pg.locator("[data-modal='sheet'] .sheet-cell[data-index='2']").click()
     pg.wait_for_timeout(120)
     check(pg.locator("[data-modal='sheet']").count() == 0, "답안표에서 문항 이동 시 모달 닫힘")
-    check("문제 3 / 12" in pg.locator(".q-count").inner_text().replace("\n", " "), "답안표에서 3번 문항으로 이동")
+    check("문제 3 / 37" in pg.locator(".q-count").inner_text().replace("\n", " "), "답안표에서 3번 문항으로 이동")
     pg.locator(".exam-nav button[data-action='toggle-sheet']").click()
     pg.locator("[data-modal='sheet'] .sheet-cell[data-index='0']").click()
     pg.wait_for_timeout(120)
 
     # 문항 풀이: 0, 4번 오답 / 나머지 정답 → 10/12 = 83점
     qs = pg.evaluate("window.__CERT_CBT_DATA__.questions['info-engineer']")
-    check(len(qs) == 12, "정보처리기사 문항 12개 로드")
+    check(len(qs) == 37, "정보처리기사 문항 37개 로드")
     wrong_set = {0, 4}
     answer_current(pg, qs[0]["answerIndex"], wrong=True)
     check(pg.locator(".opt.selected").count() == 1 and pg.locator(".explain-box").count() == 0,
           "실전 모드: 보기 선택만 표시(즉시 채점/해설 없음)")
     shot(pg, "04-exam-info-q1.png")
 
-    for idx in range(1, 12):
+    for idx in range(1, len(qs)):
         pg.locator(".exam-nav button[data-action='next-question']").click()
-        pg.wait_for_timeout(70)
+        pg.wait_for_timeout(50)
         answer_current(pg, qs[idx]["answerIndex"], wrong=(idx in wrong_set))
-    check("문제 12 / 12" in pg.locator(".q-count").inner_text().replace("\n", " "), "12번 문항까지 진행")
+    check("문제 37 / 37" in pg.locator(".q-count").inner_text().replace("\n", " "), "37번 문항까지 진행")
     check(pg.locator(".exam-nav button[data-action='submit-exam']").count() == 1, "마지막 문항에서 제출 버튼 전환")
-    check(pg.locator(".exam-side h3 small").inner_text().strip().startswith("12/12"), "답안표 응답 카운트 12/12")
+    check(pg.locator(".exam-side h3 small").inner_text().strip().startswith("37/37"), "답안표 응답 카운트 37/37")
 
     # 제출 확인 모달
     pg.locator(".exam-top [data-action='submit-exam']").click()
@@ -375,21 +390,21 @@ def verify_info_exam(pg, base: str) -> None:
     pg.wait_for_timeout(150)
 
     # 결과 확인
-    check(pg.locator(".score-num").inner_text().replace("\n", "").startswith("83"), "환산 점수 83점 표시")
+    check(pg.locator(".score-num").inner_text().replace("\n", "").startswith("95"), "환산 점수 95점 표시")
     check(pg.locator(".verdict").inner_text().strip() == "합격" and "pass" in pg.locator(".verdict").get_attribute("class"),
           "합격 판정 배지 표시")
-    check("10 / 12문항 정답" in pg.locator(".result-sub").inner_text(), "맞힌 문항 10/12 표시")
+    check("35 / 37문항 정답" in pg.locator(".result-sub").inner_text(), "맞힌 문항 35/37 표시")
     scores = [x.strip() for x in pg.locator(".bd-row .bd-score").all_inner_texts()]
-    check(scores == ["67점", "67점", "100점", "100점"], f"과목별 점수 {scores}")
+    check(scores == ["90점", "89점", "100점", "100점"], f"과목별 점수 {scores}")
     badges = [x.strip() for x in pg.locator(".bd-row .bd-badge").all_inner_texts()]
     check(badges == ["통과", "통과", "통과", "통과"], f"과목별 통과/과락 배지 {badges}")
-    check(pg.locator(".review-item").count() == 12, "문항별 해설 12개 렌더링")
+    check(pg.locator(".review-item").count() == 37, "문항별 해설 37개 렌더링")
     check(pg.locator(".review-item.wrong").count() == 2 and pg.locator(".rv-res.no").count() == 2, "오답 2문항 표시")
-    # 교재 자동 매칭(약점 과목: 소프트웨어 개발)
+    # 교재 자동 매칭(약점 과목: 데이터베이스 구축 — 8/9 = 89점이 가장 낮음)
     books = pg.locator(".books-banner")
-    check("소프트웨어 개발" in books.inner_text() and "약점 과목" in books.inner_text(), "약점 과목 맞춤 교재 자동 매칭 안내")
+    check("데이터베이스 구축" in books.inner_text() and "약점 과목" in books.inner_text(), "약점 과목 맞춤 교재 자동 매칭 안내")
     first_book_id = pg.locator(".book-card").first.get_attribute("data-book-id")
-    check(first_book_id == "info-subject-dev", f"약점 과목 교재 카드 우선 배치 ({first_book_id})")
+    check(first_book_id == "info-subject-db", f"약점 과목 교재 카드 우선 배치 ({first_book_id})")
     href = pg.locator(".book-card").first.get_attribute("href")
     rel = pg.locator(".book-card").first.get_attribute("rel")
     check(href.startswith("https://www.coupang.com/np/search?q=") and "sponsored" in (rel or ""), "쿠팡 검색 링크 + sponsored 표기")
@@ -404,7 +419,7 @@ def verify_info_exam(pg, base: str) -> None:
     # 로컬 저장 확인
     attempts = storage(pg, "certcbt.v1.attempts", [])
     wrong_map = storage(pg, "certcbt.v1.wrong", {})
-    check(len(attempts) == 1 and attempts[0]["score"] == 83 and attempts[0]["passed"] is True, "응시 기록 localStorage 저장(83점·합격)")
+    check(len(attempts) == 1 and attempts[0]["score"] == 95 and attempts[0]["passed"] is True, "응시 기록 localStorage 저장(95점·합격)")
     check(set(wrong_map.keys()) == {"info-engineer:ie-01", "info-engineer:ie-05"}, f"오답노트 2건 자동 저장 {sorted(wrong_map.keys())}")
     check(pg.locator("#navWrongBadge").is_visible() and pg.locator("#navWrongBadge").inner_text() == "2", "상단 오답노트 배지 2 표시")
 
@@ -420,7 +435,7 @@ def verify_info_exam(pg, base: str) -> None:
     pg.evaluate("window.scrollTo(0, 0)")
     pg.locator("[data-action='set-review-filter'][data-filter='all']").click()
     pg.wait_for_timeout(180)
-    check(pg.locator(".review-item").count() == 12, "필터 '전체' → 12문항")
+    check(pg.locator(".review-item").count() == 37, "필터 '전체' → 37문항")
 
 
 def verify_disaster_practice(pg, base: str) -> None:
@@ -431,7 +446,7 @@ def verify_disaster_practice(pg, base: str) -> None:
     pg.wait_for_selector(".q-panel")
     check("연습 · 즉시 채점" in pg.locator(".exam-top").inner_text(), "상단 바에 '연습 · 즉시 채점' 표시")
     qs = pg.evaluate("window.__CERT_CBT_DATA__.questions['disaster-prevention-engineer']")
-    check(len(qs) == 12 and qs[0]["subject"] == "재난관리", "방재기사 12문항 로드")
+    check(len(qs) == 37 and qs[0]["subject"] == "재난관리", "방재기사 37문항 로드")
     # 1번 문항에 일부러 오답 선택
     wrong_pick = (qs[0]["answerIndex"] + 1) % 4
     pg.locator(".q-panel button[data-action='select-option']").nth(wrong_pick).click()
@@ -456,10 +471,10 @@ def verify_disaster_practice(pg, base: str) -> None:
     pg.wait_for_timeout(200)
     check("정답입니다" in pg.locator(".explain-box").inner_text(), "재시도 정답 시 즉시 정답 안내")
 
-    # 나머지 11문항 모두 정답
-    for idx in range(1, 12):
+    # 나머지 문항 모두 정답
+    for idx in range(1, len(qs)):
         pg.locator(".exam-nav button[data-action='next-question']").click()
-        pg.wait_for_timeout(70)
+        pg.wait_for_timeout(40)
         answer_current(pg, qs[idx]["answerIndex"], wrong=False)
         if idx == 1:
             pg.wait_for_timeout(150)
@@ -472,7 +487,7 @@ def verify_disaster_practice(pg, base: str) -> None:
     pg.wait_for_timeout(150)
     check(pg.locator(".score-num").inner_text().replace("\n", "").startswith("100"), "연습 모드 결과 100점")
     check(pg.locator(".verdict").inner_text().strip() == "합격", "연습 모드 결과 합격 배지")
-    check(pg.locator(".review-item").count() == 12 and pg.locator(".review-item.wrong").count() == 0, "연습 모드 결과: 12문항 모두 정답")
+    check(pg.locator(".review-item").count() == 37 and pg.locator(".review-item.wrong").count() == 0, "연습 모드 결과: 37문항 모두 정답")
     check(pg.locator(".bd-row").count() == 4, "방재기사 과목별 성적 4과목")
     first_book_id = pg.locator(".book-card").first.get_attribute("data-book-id")
     check(first_book_id == "disaster-general-1", f"100점(약점 과목 없음) 시 종목 대표 교재 노출 ({first_book_id})")
@@ -567,35 +582,35 @@ def verify_report(pg, base: str) -> None:
 
 def verify_new_cert_exam(pg, base: str) -> None:
     section("8. 신규 종목 응시·채점 (건축기사 실전 · 한식조리기능사 연습)")
-    # 건축기사 실전 모드: 10문항, 0·4번 오답 → 80점
+    # 건축기사 실전 모드: 30문항, 0·4번 오답 → 93점
     hash_to(pg, "#/cert/architectural-engineer", ".cert-hero")
     pg.locator("button[data-action='start-exam']").click()
     pg.wait_for_selector(".q-panel")
     qs = pg.evaluate("window.__CERT_CBT_DATA__.questions['architectural-engineer']")
-    check(len(qs) == 10, "건축기사 문항 10개 로드")
-    check("문제 1 / 10" in pg.locator(".q-count").inner_text().replace("\n", " "), "건축기사 10문항 진행 표시")
-    check(pg.locator(".exam-side .sheet-cell").count() == 10, "건축기사 사이드바 답안표 10칸")
-    check(pg.locator("#timerText").inner_text().startswith("15:") or pg.locator("#timerText").inner_text().startswith("14:"),
-          f"건축기사 환산 타이머 15분 시작 ({pg.locator('#timerText').inner_text()})")
+    check(len(qs) == 30, "건축기사 문항 30개 로드")
+    check("문제 1 / 30" in pg.locator(".q-count").inner_text().replace("\n", " "), "건축기사 30문항 진행 표시")
+    check(pg.locator(".exam-side .sheet-cell").count() == 30, "건축기사 사이드바 답안표 30칸")
+    check(pg.locator("#timerText").inner_text().startswith("45:") or pg.locator("#timerText").inner_text().startswith("44:"),
+          f"건축기사 환산 타이머 45분 시작 ({pg.locator('#timerText').inner_text()})")
     wrong_set = {0, 4}
-    for idx in range(10):
+    for idx in range(len(qs)):
         answer_current(pg, qs[idx]["answerIndex"], wrong=(idx in wrong_set))
-        if idx < 9:
+        if idx < len(qs) - 1:
             pg.locator(".exam-nav button[data-action='next-question']").click()
-            pg.wait_for_timeout(60)
+            pg.wait_for_timeout(45)
     pg.locator(".exam-top [data-action='submit-exam']").click()
     pg.wait_for_selector(".modal[role='dialog']")
     pg.locator("[data-action='confirm-submit']").click()
     pg.wait_for_function("location.hash === '#/result'")
     pg.wait_for_selector(".result-hero")
     pg.wait_for_timeout(150)
-    check(pg.locator(".score-num").inner_text().replace("\n", "").startswith("80"), "건축기사 결과 80점")
+    check(pg.locator(".score-num").inner_text().replace("\n", "").startswith("93"), "건축기사 결과 93점")
     check(pg.locator(".verdict").inner_text().strip() == "합격", "건축기사 합격 배지")
-    check("8 / 10문항 정답" in pg.locator(".result-sub").inner_text(), "건축기사 8/10문항 정답 표시")
+    check("28 / 30문항 정답" in pg.locator(".result-sub").inner_text(), "건축기사 28/30문항 정답 표시")
     scores = [x.strip() for x in pg.locator(".bd-row .bd-score").all_inner_texts()]
-    check(scores == ["67점", "67점", "100점", "100점"], f"건축기사 과목별 점수 {scores}")
-    check(pg.locator(".review-item").count() == 10 and pg.locator(".review-item.wrong").count() == 2,
-          "건축기사 문항별 해설 10개·오답 2문항")
+    check(scores == ["88점", "88점", "100점", "100점"], f"건축기사 과목별 점수 {scores}")
+    check(pg.locator(".review-item").count() == 30 and pg.locator(".review-item.wrong").count() == 2,
+          "건축기사 문항별 해설 30개·오답 2문항")
     wrong_map = storage(pg, "certcbt.v1.wrong", {})
     check("architectural-engineer:ar-01" in wrong_map and "architectural-engineer:ar-05" in wrong_map,
           "건축기사 오답 2건 오답노트 자동 저장")
