@@ -2,7 +2,7 @@
 """통합 자격증 CBT 프로토타입 동작 검증 (Playwright + 로컬 HTTP 서버).
 
 검증 항목:
-  - 홈(종목 15개) / 종목 실시간 검색 / 분야별 카테고리 필터 / 15개 종목 출제기준 화면 / 추천 교재 배너 / 애드센스 슬롯 자리
+  - 홈(종목 20개) / 종목 실시간 검색 / 분야별 카테고리 필터 / 20개 종목 출제기준 화면 / 공식 기출·공개문제 링크 / 추천 교재 배너 / 애드센스 슬롯 자리
   - 실전 모드: 타이머, 답안 선택, 답안표 이동, 검토 표시, 제출 확인, 채점·과락 판정, 문항별 해설, 필터
   - 연습 모드: 즉시 채점, 보기별 상세 해설, 오답노트 자동 저장, 다시 풀기
   - 오답노트: 목록·필터·펼치기·삭제, 오답만 다시 풀기(맞히면 정리)
@@ -43,6 +43,7 @@ ALL_CERTS = [
     "정보처리기사", "전기기사", "산업안전기사", "방재기사", "지게차운전기능사",
     "건설안전기사", "소방설비기사(전기분야)", "소방설비기사(기계분야)", "건축기사", "토목기사",
     "위험물산업기사", "빅데이터분석기사", "대기환경기사", "굴착기운전기능사", "한식조리기능사",
+    "컴퓨터활용능력 1급", "컴퓨터활용능력 2급", "전기기능사", "전기산업기사", "제빵기능사",
 ]
 
 
@@ -116,16 +117,17 @@ def verify_home(pg, base: str) -> None:
     pg.goto(base + "/index.html", wait_until="networkidle")
     pg.wait_for_selector(".cert-card")
     check("자격증 CBT" in pg.title(), "홈 타이틀에 앱 이름 표시")
-    check(pg.locator(".cert-card").count() == 15, "종목 카드 15개 렌더링")
+    check(pg.locator(".cert-card").count() == 20, "종목 카드 20개 렌더링")
     names = pg.locator(".cert-card h3").all_inner_texts()
     check(names == ALL_CERTS, f"종목 카드 순서/이름 일치 ({len(names)}개)")
-    check(pg.locator(".cert-card .cert-cat-chip").count() == 15, "종목 카드마다 카테고리 칩 표시")
+    check(pg.locator(".cert-card .cert-cat-chip").count() == 20, "종목 카드마다 카테고리 칩 표시")
     check(pg.locator(".ad-placeholder[data-ad-key='homeTop']").count() == 1, "홈 상단 애드센스 슬롯 자리(homeTop)")
     check(pg.locator(".ad-placeholder[data-ad-key='homeBottom']").count() == 1, "홈 하단 애드센스 슬롯 자리(homeBottom)")
     check(pg.locator("#navWrongBadge").is_hidden(), "오답 0개일 때 배지 숨김")
     hero = pg.locator(".hero-stats").inner_text()
-    check("15종목" in hero and "453문항" in hero, f"히어로 통계에 15종목·453문항 표시 ({hero.replace(chr(10), ' ')})")
-    check("15개 국가기술자격" in pg.locator(".hero h1").inner_text(), "히어로 제목에 15개 종목 표시")
+    check("20종목" in hero and "513문항" in hero, f"히어로 통계에 20종목·513문항 표시 ({hero.replace(chr(10), ' ')})")
+    check("기사 11" in hero and "산업기사 2" in hero and "기능사 5" in hero, f"히어로 등급별 요약({hero.replace(chr(10), ' ')})")
+    check("20개 국가기술자격" in pg.locator(".hero h1").inner_text(), "히어로 제목에 20개 종목 표시")
     shot(pg, "01-home-desktop.png")
     shot(pg, "01b-home-desktop-full.png", full_page=True)
 
@@ -139,7 +141,7 @@ def verify_search_filter(pg) -> None:
     tabs = [t.split("\n")[0].strip() for t in pg.locator(".category-tab").all_inner_texts()]
     check(tabs == ["전체", "IT·데이터", "전기·설비", "안전·소방·방재", "건설·토목·환경", "기계·중장비", "생활·조리"],
           f"분야별 카테고리 필터 탭 7개 {tabs}")
-    check(pg.locator("#cert-count").inner_text() == "전체 15종목", "초기 결과 라벨 '전체 15종목'")
+    check(pg.locator("#cert-count").inner_text() == "전체 20종목", "초기 결과 라벨 '전체 20종목'")
 
     # 카테고리 필터
     pg.locator(".category-tab[data-category='안전·소방·방재']").click()
@@ -152,13 +154,18 @@ def verify_search_filter(pg) -> None:
     pg.locator(".category-tab[data-category='IT·데이터']").click()
     pg.wait_for_timeout(140)
     it = pg.locator(".cert-card h3").all_inner_texts()
-    check(it == ["정보처리기사", "빅데이터분석기사"], f"IT·데이터 필터 → 2종목 {it}")
+    check(it == ["정보처리기사", "빅데이터분석기사", "컴퓨터활용능력 1급", "컴퓨터활용능력 2급"],
+          f"IT·데이터 필터 → 4종목 {it}")
     pg.locator(".category-tab[data-category='생활·조리']").click()
     pg.wait_for_timeout(140)
-    check(pg.locator(".cert-card h3").all_inner_texts() == ["한식조리기능사"], "생활·조리 필터 → 한식조리기능사")
+    check(pg.locator(".cert-card h3").all_inner_texts() == ["한식조리기능사", "제빵기능사"], "생활·조리 필터 → 한식조리기능사·제빵기능사")
+    pg.locator(".category-tab[data-category='전기·설비']").click()
+    pg.wait_for_timeout(140)
+    check(pg.locator(".cert-card h3").all_inner_texts() == ["전기기사", "전기기능사", "전기산업기사"],
+          "전기·설비 필터 → 전기기사·전기기능사·전기산업기사")
     pg.locator(".category-tab[data-category='전체']").click()
     pg.wait_for_timeout(140)
-    check(pg.locator(".cert-card").count() == 15, "전체 탭 → 15종목 복귀")
+    check(pg.locator(".cert-card").count() == 20, "전체 탭 → 20종목 복귀")
 
     # 실시간 종목명 검색
     pg.fill("#cert-search", "소방")
@@ -179,8 +186,8 @@ def verify_search_filter(pg) -> None:
     pg.fill("#cert-search", "기능사")
     pg.wait_for_timeout(120)
     fn = pg.locator(".cert-card h3").all_inner_texts()
-    check(set(fn) == {"지게차운전기능사", "굴착기운전기능사", "한식조리기능사"} and len(fn) == 3,
-          f"'기능사' 검색 → 기능사 3종목 {fn}")
+    check(set(fn) == {"지게차운전기능사", "굴착기운전기능사", "한식조리기능사", "전기기능사", "제빵기능사"} and len(fn) == 5,
+          f"'기능사' 검색 → 기능사 5종목 {fn}")
 
     # 카테고리 + 검색어 조합
     pg.fill("#cert-search", "소방")
@@ -191,7 +198,7 @@ def verify_search_filter(pg) -> None:
           "카테고리+검색 조합 결과 없음 → 빈 상태 표시")
     pg.locator("#cert-empty [data-action='reset-home-filter']").click()
     pg.wait_for_timeout(160)
-    check(pg.locator(".cert-card").count() == 15 and pg.locator("#cert-search").input_value() == "",
+    check(pg.locator(".cert-card").count() == 20 and pg.locator("#cert-search").input_value() == "",
           "빈 상태 '전체 종목 보기' → 검색어·필터 초기화")
     check(pg.locator("#cert-empty").is_hidden() and pg.locator("#cert-reset").is_hidden(), "초기화 후 빈 상태·초기화 버튼 숨김")
 
@@ -202,7 +209,7 @@ def verify_search_filter(pg) -> None:
     check("존재하지않는종목" in pg.locator("#cert-empty").inner_text(), "빈 상태에 검색어 표시")
     pg.locator("#cert-search-clear").click()
     pg.wait_for_timeout(140)
-    check(pg.locator(".cert-card").count() == 15 and pg.locator("#cert-search").input_value() == "", "검색어 지우기 버튼 → 전체 복귀")
+    check(pg.locator(".cert-card").count() == 20 and pg.locator("#cert-search").input_value() == "", "검색어 지우기 버튼 → 전체 복귀")
 
     # 검색어 유지 상태로 종목 상세 → 뒤로
     pg.fill("#cert-search", "소방")
@@ -217,7 +224,7 @@ def verify_search_filter(pg) -> None:
           "상세에서 돌아와도 검색어·필터 상태 유지")
     pg.locator("#cert-reset").click()
     pg.wait_for_timeout(140)
-    check(pg.locator(".cert-card").count() == 15, "필터 초기화 버튼 → 15종목")
+    check(pg.locator(".cert-card").count() == 20, "필터 초기화 버튼 → 20종목")
 
     # 히어로 '종목 선택하기' 스크롤 버튼 (해시 라우팅 오류 없음)
     pg.evaluate("window.scrollTo(0, 0)")
@@ -229,7 +236,7 @@ def verify_search_filter(pg) -> None:
 
 
 def verify_cert_pages(pg, base: str) -> None:
-    section("3. 15개 종목 출제기준 · 교재 배너 · 시작 화면")
+    section("3. 20개 종목 출제기준 · 공식 링크 · 교재 배너 · 시작 화면")
     expected = {
         "info-engineer": ("정보처리기사", 4, "80문항 · 120분"),
         "electrical-engineer": ("전기기사", 5, "100문항 · 150분"),
@@ -246,6 +253,11 @@ def verify_cert_pages(pg, base: str) -> None:
         "air-environment-engineer": ("대기환경기사", 4, "80문항 · 120분"),
         "excavator-operator": ("굴착기운전기능사", 1, "60문항 · 60분"),
         "korean-cuisine-craftsman": ("한식조리기능사", 1, "60문항 · 60분"),
+        "computer-literacy-1": ("컴퓨터활용능력 1급", 3, "60문항 · 60분"),
+        "computer-literacy-2": ("컴퓨터활용능력 2급", 2, "40문항 · 40분"),
+        "electrical-craftsman": ("전기기능사", 1, "60문항 · 60분"),
+        "electrical-industrial-engineer": ("전기산업기사", 5, "100문항 · 150분"),
+        "baking-craftsman": ("제빵기능사", 1, "60문항 · 60분"),
     }
     for cid, (name, subj_n, fact) in expected.items():
         hash_to(pg, "#/cert/" + cid, ".cert-hero")
@@ -258,6 +270,18 @@ def verify_cert_pages(pg, base: str) -> None:
               pg.locator(".ad-placeholder[data-ad-key='certBottom']").count() == 1, f"[{name}] 애드센스 슬롯(certTop/Bottom)")
         check(pg.locator("button[data-action='start-exam']").count() == 1, f"[{name}] 모의고사 시작 버튼")
         check(pg.locator(".radio-card input[name='exam-mode']").count() == 2, f"[{name}] 모드 선택(실전/연습) 2개")
+        # 공식 기출·공개문제 바로가기 섹션 (2026-12-23)
+        check(pg.locator("#official-links h2").inner_text().strip() == "공식 기출·공개문제 바로가기",
+              f"[{name}] 공식 기출·공개문제 바로가기 섹션")
+        links = pg.locator(".official-links a.official-link")
+        check(links.count() >= 2, f"[{name}] 공식 링크 {links.count()}개")
+        link_meta = pg.evaluate("""() => Array.from(document.querySelectorAll('.official-links a.official-link')).map(a => ({href: a.href, target: a.target, rel: a.rel}))""")
+        hosts_ok = all(l["href"].startswith("https://www.q-net.or.kr/") or l["href"].startswith("https://license.korcham.net/") or l["href"].startswith("https://www.dataq.or.kr/")
+                       for l in link_meta)
+        check(hosts_ok and all(l["target"] == "_blank" and "noopener" in (l["rel"] or "") for l in link_meta),
+              f"[{name}] 공식 링크 도메인·새 창 설정")
+        check(pg.locator(".official-note").count() == 1 and len(pg.locator(".official-note").inner_text()) > 10,
+              f"[{name}] 공식 링크 안내 문구")
         if cid == "disaster-prevention-engineer":
             shot(pg, "03-cert-disaster.png")
         if cid == "info-engineer":
@@ -281,6 +305,11 @@ def verify_cert_pages(pg, base: str) -> None:
         ("air-environment-engineer", "2027년 변경점", ["4과목 80문항", "대기환경관리"]),
         ("fire-protection-electrical-engineer", "2027년 변경점", ["4과목 80문항", "화재안전기술기준"]),
         ("fire-protection-mechanical-engineer", "2027년 변경점", ["4과목 80문항", "소방유체역학"]),
+        ("computer-literacy-1", "2027년 변경점", ["Windows 11", "인공지능(AI) 기초 활용"]),
+        ("computer-literacy-2", "2027년 변경점", ["Windows 11", "인공지능(AI) 기초 활용"]),
+        ("electrical-craftsman", "2027년 변경점", ["인입선 및 배전선공사", "60문항"]),
+        ("electrical-industrial-engineer", "2027년 변경점", ["5과목 100문항", "회로이론"]),
+        ("baking-craftsman", "2027년 변경점", ["60문항·60분", "4개"]),
     ]
     for cid, heading, needles in checks:
         hash_to(pg, "#/cert/" + cid, ".cert-hero")
@@ -290,7 +319,8 @@ def verify_cert_pages(pg, base: str) -> None:
     # 이전 기준 보기 보존 확인
     for cid, needle in [("construction-safety-engineer", "6과목"), ("architectural-engineer", "건축관계법규"),
                         ("air-environment-engineer", "대기환경 관계 법규"), ("hazardous-materials-industrial-engineer", "일반화학"),
-                        ("bigdata-analysis-engineer", "2024-01-01")]:
+                        ("bigdata-analysis-engineer", "2024-01-01"), ("computer-literacy-1", "2024-01-01"),
+                        ("electrical-craftsman", "2024-01-01"), ("baking-craftsman", "2023-01-01")]:
         hash_to(pg, "#/cert/" + cid, ".cert-hero")
         prev = pg.locator("details.more").text_content() or ""
         check(needle in prev, f"[{cid}] 이전 기준 보기 포함: {needle}")
@@ -302,6 +332,11 @@ def verify_cert_pages(pg, base: str) -> None:
         ("korean-cuisine-craftsman", 16, "과락 없음"),
         ("civil-engineer", 12, "과목 40 · 평균 60"),
         ("architectural-engineer", 3 + 7 + 6 + 5, "과목 40 · 평균 60"),
+        ("electrical-craftsman", 20, "과락 없음"),
+        ("baking-craftsman", 4, "과락 없음"),
+        ("computer-literacy-1", 3 + 7 + 6, "과목 40 · 평균 60"),
+        ("computer-literacy-2", 3 + 7, "과목 40 · 평균 60"),
+        ("electrical-industrial-engineer", 8 + 7 + 7 + 9 + 5, "과목 40 · 평균 60"),
     ]
     for cid, n_topics, fact in topic_expect:
         hash_to(pg, "#/cert/" + cid, ".cert-hero")
@@ -310,11 +345,13 @@ def verify_cert_pages(pg, base: str) -> None:
 
     # 2026-12-22 문항 확충: 종목별 문항 뱅크·화면 표기 확인
     total_loaded = pg.evaluate("() => Object.values(window.__CERT_CBT_DATA__.questions).reduce((a, b) => a + b.length, 0)")
-    check(total_loaded == 453, f"전체 문항 뱅크 453문항 로드 (실제 {total_loaded})")
+    check(total_loaded == 513, f"전체 문항 뱅크 513문항 로드 (실제 {total_loaded})")
     expanded = {
         "info-engineer": 37, "electrical-engineer": 37, "industrial-safety-engineer": 37,
         "disaster-prevention-engineer": 100, "civil-engineer": 100, "architectural-engineer": 30,
         "fire-protection-electrical-engineer": 20, "fire-protection-mechanical-engineer": 20,
+        "computer-literacy-1": 12, "computer-literacy-2": 12, "electrical-craftsman": 12,
+        "electrical-industrial-engineer": 12, "baking-craftsman": 12,
     }
     for cid, n in expanded.items():
         hash_to(pg, "#/cert/" + cid, ".cert-hero")
@@ -655,6 +692,72 @@ def verify_new_cert_exam(pg, base: str) -> None:
     shot(pg, "15-korean-cuisine-result.png")
 
 
+def verify_new_2026_certs(pg, base: str) -> None:
+    section("8b. 신규 5종목 응시·채점 (컴활 1급 실전 · 전기기능사 연습)")
+    # 컴퓨터활용능력 1급 실전 모드: 12문항(3과목×4), 1번만 오답 → 92점
+    hash_to(pg, "#/cert/computer-literacy-1", ".cert-hero")
+    pg.locator("button[data-action='start-exam']").click()
+    pg.wait_for_selector(".q-panel")
+    cqs = pg.evaluate("window.__CERT_CBT_DATA__.questions['computer-literacy-1']")
+    check(len(cqs) == 12 and cqs[0]["subject"] == "컴퓨터 일반", "컴활 1급 12문항 로드 · 첫 문항 과목은 컴퓨터 일반")
+    check("문제 1 / 12" in pg.locator(".q-count").inner_text().replace("\n", " "), "컴활 1급 12문항 진행 표시")
+    check(pg.locator(".exam-side .sheet-cell").count() == 12, "컴활 1급 사이드바 답안표 12칸")
+    check(pg.locator("#timerText").inner_text().startswith("12:0") or pg.locator("#timerText").inner_text().startswith("11:5"),
+          f"컴활 1급 환산 타이머 12분 시작 ({pg.locator('#timerText').inner_text()})")
+    for idx in range(len(cqs)):
+        answer_current(pg, cqs[idx]["answerIndex"], wrong=(idx == 0))
+        if idx < len(cqs) - 1:
+            pg.locator(".exam-nav button[data-action='next-question']").click()
+            pg.wait_for_timeout(45)
+    pg.locator(".exam-top [data-action='submit-exam']").click()
+    pg.wait_for_selector(".modal[role='dialog']")
+    pg.locator("[data-action='confirm-submit']").click()
+    pg.wait_for_function("location.hash === '#/result'")
+    pg.wait_for_selector(".result-hero")
+    pg.wait_for_timeout(150)
+    check(pg.locator(".score-num").inner_text().replace("\n", "").startswith("92"), "컴활 1급 결과 92점")
+    check(pg.locator(".verdict").inner_text().strip() == "합격", "컴활 1급 합격 배지")
+    check("11 / 12문항 정답" in pg.locator(".result-sub").inner_text(), "컴활 1급 11/12문항 정답 표시")
+    scores = [x.strip() for x in pg.locator(".bd-row .bd-score").all_inner_texts()]
+    check(scores == ["75점", "100점", "100점"], f"컴활 1급 과목별 점수 {scores}")
+    check(pg.locator(".review-item").count() == 12 and pg.locator(".review-item.wrong").count() == 1,
+          "컴활 1급 문항별 해설 12개 · 오답 1문항")
+    wrong_map = storage(pg, "certcbt.v1.wrong", {})
+    check("computer-literacy-1:cl-01" in wrong_map, "컴활 1급 오답이 오답노트에 저장")
+    pg.evaluate("window.scrollTo(0, 0)")
+    pg.wait_for_timeout(120)
+    shot(pg, "16-computer1-result.png")
+
+    # 전기기능사 연습 모드 전부 정답 → 단일 과목 주요항목별 성적
+    hash_to(pg, "#/cert/electrical-craftsman", ".cert-hero")
+    pg.locator(".radio-card input[name='exam-mode'][value='practice']").check()
+    pg.locator("button[data-action='start-exam']").click()
+    pg.wait_for_selector(".q-panel")
+    eqs = pg.evaluate("window.__CERT_CBT_DATA__.questions['electrical-craftsman']")
+    check(len(eqs) == 12, "전기기능사 12문항 로드")
+    for idx in range(len(eqs)):
+        answer_current(pg, eqs[idx]["answerIndex"], wrong=False)
+        pg.wait_for_timeout(50)
+        if idx < len(eqs) - 1:
+            pg.locator(".exam-nav button[data-action='next-question']").click()
+            pg.wait_for_timeout(45)
+    pg.locator(".exam-top [data-action='submit-exam']").click()
+    pg.wait_for_selector(".modal[role='dialog']")
+    pg.locator("[data-action='confirm-submit']").click()
+    pg.wait_for_function("location.hash === '#/result'")
+    pg.wait_for_selector(".result-hero")
+    pg.wait_for_timeout(150)
+    check(pg.locator(".score-num").inner_text().replace("\n", "").startswith("100"), "전기기능사 연습 결과 100점")
+    check(pg.locator(".verdict").inner_text().strip() == "합격", "전기기능사 합격 배지")
+    check("주요항목별 성적" in pg.locator("#app").inner_text(), "전기기능사 단일 과목 → 주요항목별 성적 표시")
+    check(pg.locator(".bd-row").count() >= 8, f"전기기능사 주요항목별 성적 {pg.locator('.bd-row').count()}행")
+    foot = pg.locator(".bd-foot").inner_text()
+    check("전기기능사는 단일 과목" in foot, f"전기기능사 단일 과목 안내 문구: {foot[:50]}…")
+    pg.evaluate("window.scrollTo(0, 0)")
+    pg.wait_for_timeout(120)
+    shot(pg, "17-electric-craftsman-result.png")
+
+
 def verify_timer_timeout(browser, base: str) -> None:
     section("9. 타이머 만료 자동 제출 (Playwright clock)")
     ctx = browser.new_context(viewport={"width": 1280, "height": 900})
@@ -694,7 +797,7 @@ def verify_mobile(browser, base: str) -> None:
     check(pg.locator(".tabbar").is_visible(), "모바일 하단 탭바 표시")
     check(pg.locator(".top-nav").is_hidden(), "모바일 상단 메뉴 숨김")
     check(pg.locator(".hero .hero-art").is_hidden(), "모바일 히어로 목업 숨김")
-    check(pg.locator(".cert-card").count() == 15, "모바일 홈 종목 카드 15개")
+    check(pg.locator(".cert-card").count() == 20, "모바일 홈 종목 카드 20개")
     check(pg.locator("#cert-search").is_visible(), "모바일 검색바 표시")
     tabs_overflow = pg.evaluate("(() => { const el = document.querySelector('.category-tabs'); return el && el.scrollWidth > el.clientWidth; })()")
     check(bool(tabs_overflow), "모바일 카테고리 탭 가로 스크롤 가능")
@@ -705,7 +808,7 @@ def verify_mobile(browser, base: str) -> None:
     check(pg.locator(".cert-card h3").all_inner_texts() == ["한식조리기능사"], "모바일 '한식' 검색 → 한식조리기능사")
     pg.locator("#cert-search-clear").click()
     pg.wait_for_timeout(150)
-    check(pg.locator(".cert-card").count() == 15, "모바일 검색어 지우기 → 15종목")
+    check(pg.locator(".cert-card").count() == 20, "모바일 검색어 지우기 → 20종목")
     shot(pg, "02-home-mobile.png")
     shot(pg, "02b-home-mobile-full.png", full_page=True)
 
@@ -719,6 +822,21 @@ def verify_mobile(browser, base: str) -> None:
     vp2 = pg.evaluate("({iw: innerWidth, sw: document.documentElement.scrollWidth})")
     check(vp2["sw"] <= 390, f"모바일 한식조리기능사 출제기준 화면 가로 넘침 없음 {vp2}")
     shot(pg, "03e-cert-korean-cuisine-mobile.png")
+
+    # 모바일 신규 종목 + 공식 기출·공개문제 링크
+    hash_to(pg, "#/cert/computer-literacy-1", ".cert-hero")
+    check(pg.locator(".official-links a.official-link").count() == 4, "모바일 컴활 1급 공식 링크 4개")
+    check(pg.locator(".official-links a.official-link").first.is_visible(), "모바일 공식 링크 카드 표시")
+    vp3 = pg.evaluate("({iw: innerWidth, sw: document.documentElement.scrollWidth})")
+    check(vp3["sw"] <= 390, f"모바일 컴활 1급 출제기준·공식 링크 가로 넘침 없음 {vp3}")
+    shot(pg, "03g-cert-computer1-mobile.png")
+
+    hash_to(pg, "#/cert/electrical-craftsman", ".cert-hero")
+    check(pg.locator(".official-links a.official-link").count() == 3, "모바일 전기기능사 공식 링크 3개")
+    check("공개문제" in pg.locator(".official-links").inner_text(), "모바일 전기기능사 공개문제 링크 표시")
+    vp4 = pg.evaluate("({iw: innerWidth, sw: document.documentElement.scrollWidth})")
+    check(vp4["sw"] <= 390, f"모바일 전기기능사 화면 가로 넘침 없음 {vp4}")
+    shot(pg, "03h-cert-electric-craftsman-mobile.png")
 
     hash_to(pg, "#/cert/forklift-operator", ".cert-hero")
     pg.locator("button[data-action='start-exam']").click()
@@ -790,6 +908,7 @@ def main() -> int:
             verify_notebook(pg, base)
             verify_report(pg, base)
             verify_new_cert_exam(pg, base)
+            verify_new_2026_certs(pg, base)
             ctx.close()
             verify_timer_timeout(browser, base)
             verify_mobile(browser, base)

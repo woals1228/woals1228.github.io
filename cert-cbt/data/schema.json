@@ -4,11 +4,16 @@
   "title": "통합 자격증 CBT 문항 뱅크 스키마",
   "description": "공식 출제기준(NCS/큐넷)의 과목·주요항목에 대응하도록 자체 창작한 4지선다 모의고사 문항 파일 형식. 기존 출판사·복원 기출문제의 문장을 포함하지 않는다.",
   "type": "object",
-  "required": ["certId", "schemaVersion", "criteriaApplied", "questions"],
+  "required": [
+    "certId",
+    "schemaVersion",
+    "criteriaApplied",
+    "questions"
+  ],
   "properties": {
     "certId": {
       "type": "string",
-      "description": "data/certs.json의 certs[].id와 일치해야 한다 (2026-12-20 기준 15종목).",
+      "description": "data/certs.json의 certs[].id와 일치해야 한다 (2026-12-23 기준 20종목).",
       "enum": [
         "info-engineer",
         "electrical-engineer",
@@ -24,7 +29,12 @@
         "bigdata-analysis-engineer",
         "air-environment-engineer",
         "excavator-operator",
-        "korean-cuisine-craftsman"
+        "korean-cuisine-craftsman",
+        "computer-literacy-1",
+        "computer-literacy-2",
+        "electrical-craftsman",
+        "electrical-industrial-engineer",
+        "baking-craftsman"
       ]
     },
     "schemaVersion": {
@@ -39,7 +49,9 @@
     "questions": {
       "type": "array",
       "minItems": 10,
-      "items": { "$ref": "#/definitions/question" }
+      "items": {
+        "$ref": "#/definitions/question"
+      }
     }
   },
   "definitions": {
@@ -97,14 +109,24 @@
         },
         "codeLang": {
           "type": "string",
-          "enum": ["python", "c", "java", "javascript", "sql", "text"],
+          "enum": [
+            "python",
+            "c",
+            "java",
+            "javascript",
+            "sql",
+            "text"
+          ],
           "description": "선택. code가 있을 때의 언어 표기."
         },
         "options": {
           "type": "array",
           "minItems": 4,
           "maxItems": 4,
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "description": "보기 4개. 화면에는 ①②③④로 표시한다."
         },
         "answerIndex": {
@@ -117,7 +139,10 @@
           "type": "array",
           "minItems": 4,
           "maxItems": 4,
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "description": "보기별 해설 4개. 왜 맞고 왜 틀린지를 각각 1문장 이상으로 설명한다."
         },
         "explanation": {
@@ -129,7 +154,10 @@
           "type": "array",
           "minItems": 1,
           "maxItems": 5,
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "description": "복습·검색·키워드 제보 매칭에 쓰는 핵심 키워드."
         },
         "source": {

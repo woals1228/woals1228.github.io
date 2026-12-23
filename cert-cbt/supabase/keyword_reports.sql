@@ -17,7 +17,9 @@ create table if not exists public.keyword_reports (
                                    'fire-protection-mechanical-engineer', 'architectural-engineer',
                                    'civil-engineer', 'hazardous-materials-industrial-engineer',
                                    'bigdata-analysis-engineer', 'air-environment-engineer',
-                                   'excavator-operator', 'korean-cuisine-craftsman')),
+                                   'excavator-operator', 'korean-cuisine-craftsman',
+                                   'computer-literacy-1', 'computer-literacy-2', 'electrical-craftsman',
+                                   'electrical-industrial-engineer', 'baking-craftsman')),
   exam_round    text check (exam_round is null or char_length(exam_round) <= 40),
   subject       text check (subject is null or char_length(subject) <= 80),
   keyword       text not null check (char_length(btrim(keyword)) between 2 and 80),
@@ -58,7 +60,9 @@ create policy "keyword_reports anon insert"
                     'fire-protection-mechanical-engineer', 'architectural-engineer',
                     'civil-engineer', 'hazardous-materials-industrial-engineer',
                     'bigdata-analysis-engineer', 'air-environment-engineer',
-                    'excavator-operator', 'korean-cuisine-craftsman')
+                    'excavator-operator', 'korean-cuisine-craftsman',
+                    'computer-literacy-1', 'computer-literacy-2', 'electrical-craftsman',
+                    'electrical-industrial-engineer', 'baking-craftsman')
     and char_length(btrim(keyword)) between 2 and 80
     and (detail is null or char_length(detail) <= 500)
     and (exam_round is null or char_length(exam_round) <= 40)

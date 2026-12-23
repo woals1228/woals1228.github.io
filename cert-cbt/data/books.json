@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-23",
   "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "matchingPolicy": "종목별 교재 카드 중 약점 과목(subjects에 포함)과 일치하는 카드를 우선 배치하고, 없으면 종목 대표(subjects에 '*') 카드를 노출한다. items[].coupangUrl에 파트너스 발급 딥링크를 넣으면 해당 링크로 연결하고, 비어 있으면 keyword를 이용한 쿠팡 검색 URL로 연결한다.",
   "items": [
@@ -700,6 +700,126 @@
       "title": "한식조리기능사 실기 기본 품목 총정리",
       "subtitle": "작업형 70분 대비 조리 순서·위생 관리",
       "keyword": "한식조리기능사 실기 품목",
+      "coupangUrl": ""
+    },
+    {
+      "id": "comp1-general-1",
+      "certId": "computer-literacy-1",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 컴퓨터활용능력 1급 필기 기출문제집",
+      "subtitle": "2027~2029 출제기준(Windows 11·AI) 반영",
+      "keyword": "2027 컴퓨터활용능력 1급 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "comp1-general-2",
+      "certId": "computer-literacy-1",
+      "subjects": [
+        "*"
+      ],
+      "tag": "실기 대비",
+      "title": "컴퓨터활용능력 1급 필기+실기 한권 완성",
+      "subtitle": "컴퓨터 일반·스프레드시트·데이터베이스 핵심 정리",
+      "keyword": "컴퓨터활용능력 1급 한권 완성",
+      "coupangUrl": ""
+    },
+    {
+      "id": "comp2-general-1",
+      "certId": "computer-literacy-2",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 컴퓨터활용능력 2급 필기 기출문제집",
+      "subtitle": "2027~2029 출제기준(Windows 11·AI) 반영",
+      "keyword": "2027 컴퓨터활용능력 2급 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "comp2-general-2",
+      "certId": "computer-literacy-2",
+      "subjects": [
+        "*"
+      ],
+      "tag": "단기 합격",
+      "title": "컴퓨터활용능력 2급 필기·실기 단기완성",
+      "subtitle": "스프레드시트 함수와 기본 데이터 관리 집중",
+      "keyword": "컴퓨터활용능력 2급 단기완성",
+      "coupangUrl": ""
+    },
+    {
+      "id": "ecraft-general-1",
+      "certId": "electrical-craftsman",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 전기기능사 필기 기출문제집",
+      "subtitle": "2027~2029 출제기준 20개 주요항목 반영",
+      "keyword": "2027 전기기능사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "ecraft-general-2",
+      "certId": "electrical-craftsman",
+      "subjects": [
+        "*"
+      ],
+      "tag": "실기 대비",
+      "title": "전기기능사 필기 이론 + 실기 전기설비 작업",
+      "subtitle": "전기이론·전기기기·전기설비 핵심 요약",
+      "keyword": "전기기능사 필기 실기",
+      "coupangUrl": ""
+    },
+    {
+      "id": "eind-general-1",
+      "certId": "electrical-industrial-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 전기산업기사 필기 기출문제집",
+      "subtitle": "2027~2029 출제기준 5과목 100문항 반영",
+      "keyword": "2027 전기산업기사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "eind-general-2",
+      "certId": "electrical-industrial-engineer",
+      "subjects": [
+        "*"
+      ],
+      "tag": "과목별 정리",
+      "title": "전기산업기사 필기 5과목 핵심요약",
+      "subtitle": "전기자기학·전력공학·전기기기·회로이론·전기설비기술기준",
+      "keyword": "전기산업기사 필기 핵심요약",
+      "coupangUrl": ""
+    },
+    {
+      "id": "bake-general-1",
+      "certId": "baking-craftsman",
+      "subjects": [
+        "*"
+      ],
+      "tag": "대표 교재",
+      "title": "2027 제빵기능사 필기 기출문제집",
+      "subtitle": "2026~2027 출제기준 4개 주요항목 반영",
+      "keyword": "2027 제빵기능사 필기 기출문제집",
+      "coupangUrl": ""
+    },
+    {
+      "id": "bake-general-2",
+      "certId": "baking-craftsman",
+      "subjects": [
+        "*"
+      ],
+      "tag": "실기 대비",
+      "title": "제빵기능사 필기 이론 + 실기 공개과제",
+      "subtitle": "재료·반죽·발효·굽기·위생 핵심 정리",
+      "keyword": "제빵기능사 필기 실기",
       "coupangUrl": ""
     }
   ]

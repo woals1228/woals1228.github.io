@@ -13,9 +13,11 @@ DATA = ROOT / "data"
 ID_RE = re.compile(r"^[a-z]{2}-\d{2,3}$")
 MIN_PER_CERT = 10
 MIN_PER_SUBJECT = 2
-EXPECTED_CERT_COUNT = 15
-MIN_TOTAL_QUESTIONS = 300
+EXPECTED_CERT_COUNT = 20
+MIN_TOTAL_QUESTIONS = 513
 ALLOWED_CATEGORIES = ["IT·데이터", "전기·설비", "안전·소방·방재", "건설·토목·환경", "기계·중장비", "생활·조리"]
+OFFICIAL_HOSTS = ("www.q-net.or.kr", "license.korcham.net", "www.dataq.or.kr")
+OFFICIAL_KINDS = ("public", "criteria", "info", "exam")
 
 
 def load(path: Path):
@@ -51,6 +53,24 @@ def main() -> int:
             errors.append(f"[{cert.get('id')}] category '{cert.get('category')}' 이(가) 허용 목록에 없음")
         else:
             cat_counts[cert["category"]] += 1
+        # 공식 기출·공개문제 바로가기 링크 (2026-12-23 추가)
+        links = cert.get("officialLinks")
+        if not isinstance(links, list) or len(links) < 2:
+            errors.append(f"[{cert.get('id')}] officialLinks 2개 미만")
+        else:
+            for i, link in enumerate(links):
+                where = f"[{cert.get('id')}] officialLinks[{i}]"
+                if not str(link.get("label", "")).strip() or not str(link.get("desc", "")).strip():
+                    errors.append(f"{where}: label/desc 누락")
+                if link.get("kind") not in OFFICIAL_KINDS:
+                    errors.append(f"{where}: kind '{link.get('kind')}' 오류")
+                url = str(link.get("url", ""))
+                if not url.startswith("https://"):
+                    errors.append(f"{where}: url 은 https:// 여야 함 ({url})")
+                elif not any(url.startswith("https://" + h + "/") for h in OFFICIAL_HOSTS):
+                    errors.append(f"{where}: 공식 출처 도메인이 아님 ({url})")
+        if not str(cert.get("officialNote", "")).strip():
+            errors.append(f"[{cert.get('id')}] officialNote 누락")
     for cat in ALLOWED_CATEGORIES:
         if cat_counts[cat] == 0:
             errors.append(f"카테고리 '{cat}'에 종목이 없음")

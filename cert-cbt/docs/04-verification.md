@@ -4,7 +4,7 @@
 - 실행 명령: `cd projects/cert-cbt && python3 tools/verify_app.py`
 - 검증 환경: Python 3.12 · Playwright 1.66.0 · Chromium(Google Chrome for Testing 160, headless) · `http.server` 로컬 서버
 - 뷰포트: 데스크톱 1280×900 / 모바일 390×844 (DSF 2, `is_mobile`, touch)
-- 최종 결과: **331 / 331 체크 통과 · 실패 0건 · pageerror 0건 · console.error 0건** (2026-12-22, 문항 302개 확충 후 재검증)
+- 최종 결과: **505 / 505 체크 통과 · 실패 0건 · pageerror 0건 · console.error 0건** (2026-12-23, 인기 5종목 추가·공식 링크 연결 후 재검증)
 - 원본 요약: `screenshots/verification-summary.json`
 
 > 참고: 이 작업 환경의 Chromium은 시스템 라이브러리 경로가 분리되어 있어 `LD_LIBRARY_PATH=/workspace/work/ebook/apt/sysroot/usr/lib/x86_64-linux-gnu` 가 필요했다. `verify_app.py`가 이 경로를 자동 감지해 설정한다.
@@ -121,3 +121,19 @@
 - **문항 수**: 2026-12-22 핵심 7종목 확충(302문항)에 이어 2026-12-23 토목기사(+88)·방재기사(+63)를 각 100문항 풀세트로 확충해 총 453문항(종목당 10~100문항)이다. 나머지 종목은 10~37문항이며, 점수는 샘플을 100점으로 환산한 값이다.
 - **2026-12-23 확충 검증**: `python3 tools/validate_data.py` 453문항 오류 0건, `python3 tools/build_bundle.py` 재빌드(js/data-bundle.js), 로컬·라이브 Playwright 스모크 25/25 통과(토목·방재 100문항 로드·연습 즉시 채점·보기별 해설 4개·실전 답안표 100칸·100번 문항 이동·모바일 가로 넘침 없음·console/pageerror 0건).
 - **출제기준·법령 최신성**: 2026-12-20 1차 조회, 2026-12-22 확충 문항의 법령·기준(KEC·산업안전보건법 시행규칙 별표·NFTC 102/103/202/203 등) 재확인 기준이다. 법령·시험 일정·출제기준은 바뀔 수 있으므로 응시 전 큐넷·K-DATA 원문 확인이 필요하다.
+
+
+---
+
+## 2026-12-23 추가 검증 — 공식 기출·공개문제 링크 + 인기 5종목
+
+- `python3 tools/validate_data.py` → **20종목 · 513문항 · 교재 카드 68개 검증 통과** (officialLinks 2개 이상·공식 도메인 검사 포함)
+- `python3 tools/verify_links.py` → **49/49 링크 HTTP 200 및 페이지 내용 확인** (큐넷 종목 정보/출제기준 검색어/공개문제 상세, 대한상공회의소, K-DATA)
+- `python3 tools/check_calcs.py` → **19/19 계산 문항 Python assert 검산 통과**
+- `python3 tools/verify_app.py` → **505/505 통과 · pageerror 0 · console.error 0**
+  - 홈 20종목 카드·히어로 통계(20종목·513문항·기사 11·산업기사 2·기능사 5·기타 2), 카테고리 필터(IT·데이터 4 / 전기·설비 3 / 생활·조리 2 등)
+  - 20종목 모두 공식 기출·공개문제 바로가기 섹션(제목·링크 ≥2개·공식 도메인·새 창 `noopener`·안내 문구) 확인
+  - 컴활 1급 실전 12문항(3과목×4): 1번만 오답 → 92점·합격, 과목별 75/100/100점, 오답노트 저장
+  - 전기기능사 연습 12문항 전부 정답 → 100점·합격, 단일 과목 주요항목별 성적 12행
+  - 모바일 390px: 컴활 1급(공식 링크 4개)·전기기능사(공개문제 포함 3개) 화면 가로 넘침 없음
+- 스크린샷: `16-computer1-result.png`, `17-electric-craftsman-result.png`, `03g-cert-computer1-mobile.png`, `03h-cert-electric-craftsman-mobile.png`

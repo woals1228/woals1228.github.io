@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-20",
-  "criteriaBasis": "2027년 시험 시행 기준 (큐넷 출제기준 적용기간 확인). 2027년부터 과목·문항 구성이 바뀌는 종목은 각 종목의 '2027년 변경점'과 '이전 기준 보기'에 정리했습니다. 빅데이터분석기사는 한국데이터산업진흥원(K-DATA) 2027~2030 출제기준을 따릅니다.",
+  "updatedAt": "2026-12-23",
+  "criteriaBasis": "2027년 시험 시행 기준 (큐넷 출제기준 적용기간 확인). 2027년부터 과목·문항 구성이 바뀌는 종목은 각 종목의 '2027년 변경점'과 '이전 기준 보기'에 정리했습니다. 빅데이터분석기사는 한국데이터산업진흥원(K-DATA) 2027~2030 출제기준을, 컴퓨터활용능력 1·2급은 대한상공회의소 2027~2029 출제기준을 따릅니다.",
   "certs": [
     {
       "id": "info-engineer",
@@ -94,7 +94,22 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 정보처리기사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EC%A0%95%EB%B3%B4%EC%B2%98%EB%A6%AC%EA%B8%B0%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=1320&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "기사·산업기사 필기 기출문제는 큐넷에서 공개하지 않습니다. 큐넷 공식 출제기준과 종목 정보(시험일정·합격기준·검정현황)에서 범위를 확인하세요."
     },
     {
       "id": "electrical-engineer",
@@ -188,7 +203,22 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 전기기사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EC%A0%84%EA%B8%B0%EA%B8%B0%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=1150&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "기사·산업기사 필기 기출문제는 큐넷에서 공개하지 않습니다. 큐넷 공식 출제기준과 종목 정보(시험일정·합격기준·검정현황)에서 범위를 확인하세요."
     },
     {
       "id": "industrial-safety-engineer",
@@ -299,7 +329,22 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 산업안전기사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84%EA%B8%B0%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=1431&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "기사·산업기사 필기 기출문제는 큐넷에서 공개하지 않습니다. 큐넷 공식 출제기준과 종목 정보(시험일정·합격기준·검정현황)에서 범위를 확인하세요."
     },
     {
       "id": "disaster-prevention-engineer",
@@ -386,7 +431,22 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 방재기사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EB%B0%A9%EC%9E%AC%EA%B8%B0%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=1443&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "기사·산업기사 필기 기출문제는 큐넷에서 공개하지 않습니다. 큐넷 공식 출제기준과 종목 정보(시험일정·합격기준·검정현황)에서 범위를 확인하세요."
     },
     {
       "id": "forklift-operator",
@@ -439,7 +499,28 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "public",
+          "label": "큐넷 공개문제",
+          "desc": "큐넷 공개문제 자료실 — 지게차운전기능사 공개문제 파일",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00602&gSite=Q&gId=&artlSeq=5211260&brdId=Q006&code=1204&page=1"
+        },
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 지게차운전기능사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EC%A7%80%EA%B2%8C%EC%B0%A8%EC%9A%B4%EC%A0%84%EA%B8%B0%EB%8A%A5%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=7875&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "큐넷 공개문제(실기 과제·시험문제)와 출제기준을 공식 페이지에서 확인하세요. 필기 기출문제 원문은 큐넷에서 공개하지 않습니다."
     },
     {
       "id": "construction-safety-engineer",
@@ -546,7 +627,22 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 건설안전기사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EA%B1%B4%EC%84%A4%EC%95%88%EC%A0%84%EA%B8%B0%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=1440&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "기사·산업기사 필기 기출문제는 큐넷에서 공개하지 않습니다. 큐넷 공식 출제기준과 종목 정보(시험일정·합격기준·검정현황)에서 범위를 확인하세요."
     },
     {
       "id": "fire-protection-electrical-engineer",
@@ -632,7 +728,22 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 소방설비기사(전기분야) 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EC%86%8C%EB%B0%A9%EC%84%A4%EB%B9%84%EA%B8%B0%EC%82%AC%28%EC%A0%84%EA%B8%B0%EB%B6%84%EC%95%BC%29&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=1910&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "기사·산업기사 필기 기출문제는 큐넷에서 공개하지 않습니다. 큐넷 공식 출제기준과 종목 정보(시험일정·합격기준·검정현황)에서 범위를 확인하세요."
     },
     {
       "id": "fire-protection-mechanical-engineer",
@@ -716,7 +827,22 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 소방설비기사(기계분야) 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EC%86%8C%EB%B0%A9%EC%84%A4%EB%B9%84%EA%B8%B0%EC%82%AC%28%EA%B8%B0%EA%B3%84%EB%B6%84%EC%95%BC%29&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=1900&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "기사·산업기사 필기 기출문제는 큐넷에서 공개하지 않습니다. 큐넷 공식 출제기준과 종목 정보(시험일정·합격기준·검정현황)에서 범위를 확인하세요."
     },
     {
       "id": "architectural-engineer",
@@ -810,7 +936,22 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 건축기사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EA%B1%B4%EC%B6%95%EA%B8%B0%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=1630&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "기사·산업기사 필기 기출문제는 큐넷에서 공개하지 않습니다. 큐넷 공식 출제기준과 종목 정보(시험일정·합격기준·검정현황)에서 범위를 확인하세요."
     },
     {
       "id": "civil-engineer",
@@ -895,7 +1036,22 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 토목기사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%ED%86%A0%EB%AA%A9%EA%B8%B0%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=1250&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "기사·산업기사 필기 기출문제는 큐넷에서 공개하지 않습니다. 큐넷 공식 출제기준과 종목 정보(시험일정·합격기준·검정현황)에서 범위를 확인하세요."
     },
     {
       "id": "hazardous-materials-industrial-engineer",
@@ -976,7 +1132,22 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 위험물산업기사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EC%9C%84%ED%97%98%EB%AC%BC%EC%82%B0%EC%97%85%EA%B8%B0%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=2121&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "기사·산업기사 필기 기출문제는 큐넷에서 공개하지 않습니다. 큐넷 공식 출제기준과 종목 정보(시험일정·합격기준·검정현황)에서 범위를 확인하세요."
     },
     {
       "id": "bigdata-analysis-engineer",
@@ -1058,7 +1229,22 @@
             "url": "https://www.dataq.or.kr/www/sub/a_07.do"
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "info",
+          "label": "K-DATA 시험 안내",
+          "desc": "한국데이터산업진흥원 — 과목·출제기준·응시자격",
+          "url": "https://www.dataq.or.kr/www/sub/a_07.do"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=1324&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "한국데이터산업진흥원(K-DATA)이 시행하며 기출문제는 공개하지 않습니다. K-DATA 시험 안내와 큐넷 종목 정보에서 출제기준·시험구성을 확인하세요."
     },
     {
       "id": "air-environment-engineer",
@@ -1143,7 +1329,22 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 대기환경기사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EB%8C%80%EA%B8%B0%ED%99%98%EA%B2%BD%EA%B8%B0%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=1661&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "기사·산업기사 필기 기출문제는 큐넷에서 공개하지 않습니다. 큐넷 공식 출제기준과 종목 정보(시험일정·합격기준·검정현황)에서 범위를 확인하세요."
     },
     {
       "id": "excavator-operator",
@@ -1193,7 +1394,28 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "public",
+          "label": "큐넷 공개문제",
+          "desc": "큐넷 공개문제 자료실 — 굴착기운전기능사 공개문제 파일",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00602&gSite=Q&gId=&artlSeq=5206475&brdId=Q006&code=1204&page=1"
+        },
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 굴착기운전기능사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EA%B5%B4%EC%B0%A9%EA%B8%B0%EC%9A%B4%EC%A0%84%EA%B8%B0%EB%8A%A5%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=7862&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "큐넷 공개문제(실기 과제·시험문제)와 출제기준을 공식 페이지에서 확인하세요. 필기 기출문제 원문은 큐넷에서 공개하지 않습니다."
     },
     {
       "id": "korean-cuisine-craftsman",
@@ -1261,7 +1483,547 @@
             "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId="
           }
         ]
-      }
+      },
+      "officialLinks": [
+        {
+          "kind": "public",
+          "label": "큐넷 공개문제",
+          "desc": "큐넷 공개문제 자료실 — 한식조리기능사 공개문제 파일",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00602&gSite=Q&gId=&artlSeq=5250945&brdId=Q006&code=1204&page=1"
+        },
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 한식조리기능사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%ED%95%9C%EC%8B%9D%EC%A1%B0%EB%A6%AC%EA%B8%B0%EB%8A%A5%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=7910&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "큐넷 공개문제(실기 과제·시험문제)와 출제기준을 공식 페이지에서 확인하세요. 필기 기출문제 원문은 큐넷에서 공개하지 않습니다."
+    },
+    {
+      "id": "computer-literacy-1",
+      "name": "컴퓨터활용능력 1급",
+      "shortName": "컴활 1급",
+      "field": "사무·회계",
+      "category": "IT·데이터",
+      "emoji": "🖥️",
+      "color": "#1d4ed8",
+      "tagline": "스프레드시트와 데이터베이스 실무를 다루는 사무 자동화 대표 자격",
+      "criteria": {
+        "grade": "1급",
+        "effectiveFrom": "2027-01-01",
+        "effectiveTo": "2029-12-31",
+        "method": "객관식 4지 택일형 · 상시 CBT",
+        "totalQuestions": 60,
+        "timeMinutes": 60,
+        "passScore": 60,
+        "subjectMinScore": 40,
+        "hasSubjectFail": true,
+        "subjects": [
+          {
+            "name": "컴퓨터 일반",
+            "questions": 20,
+            "topics": [
+              "컴퓨터 시스템 활용",
+              "디지털 정보 활용",
+              "컴퓨터 시스템 보호"
+            ]
+          },
+          {
+            "name": "스프레드시트 일반",
+            "questions": 20,
+            "topics": [
+              "응용 프로그램 준비",
+              "데이터 입력",
+              "데이터 계산",
+              "데이터 관리",
+              "차트 활용",
+              "출력 작업",
+              "매크로 활용"
+            ]
+          },
+          {
+            "name": "데이터베이스 일반",
+            "questions": 20,
+            "topics": [
+              "DBMS 파일 사용",
+              "테이블 활용",
+              "쿼리 활용",
+              "폼 활용",
+              "보고서 활용",
+              "모듈 활용"
+            ]
+          }
+        ],
+        "changes2027": "2027년 1월 1일부터 2027~2029년 출제기준이 적용된다. 과목·문항·시간·합격기준은 그대로이고, 1과목 '컴퓨터 일반'에서 운영체제가 Windows 10에서 Windows 11로 바뀌며 '인터넷 자료 활용'이 '디지털 정보 활용'으로 개편되었다. '인공지능(AI) 기초 활용'(AI의 이해·원리와 학습 개념·데이터와 기계학습의 이해·활용 사례·한계와 활용 시 유의사항)이 새로 들어가고 '정보 보안 유지'에 '인공지능(AI) 윤리'가 추가되었으며, '멀티미디어 활용' 세부항목은 '최신 정보통신기술 활용'의 멀티미디어 관련 용어로 통합되었다. 실기 운영체제도 Windows 11로 바뀌고 MS Office 2021과 스프레드시트 함수 출제 범위는 그대로다.",
+        "previous": {
+          "effectiveFrom": "2024-01-01",
+          "effectiveTo": "2026-12-31",
+          "subjects": [
+            "컴퓨터 일반",
+            "스프레드시트 일반",
+            "데이터베이스 일반"
+          ],
+          "totalQuestions": 60,
+          "timeMinutes": 60
+        },
+        "practical": "실기: 스프레드시트 실무(45분) + 데이터베이스 실무(45분) · 컴퓨터 작업형 10문항 이내 · 100점 만점에 두 과목 모두 70점 이상",
+        "passNote": "필기는 과목당 20문항을 100점으로 환산해 과목당 40점 이상, 세 과목 평균 60점 이상이어야 합격한다. 실기는 스프레드시트 실무와 데이터베이스 실무 두 과목 모두 70점 이상이어야 한다. 응시자격 제한은 없으며 상시검정(CBT)으로 시행한다.",
+        "sources": [
+          {
+            "label": "대한상공회의소 컴퓨터활용능력 시험안내",
+            "url": "https://license.korcham.net/co/examguide.do?cd=0103"
+          },
+          {
+            "label": "대한상공회의소 2027~2029년 컴퓨터활용능력 출제기준 (2026-06-29 등록)",
+            "url": "https://license.korcham.net/customer/materialview.do?cd=01&flag=0103&num=320236&searchType=title"
+          },
+          {
+            "label": "Q-Net 컴퓨터활용능력 1급 종목 정보",
+            "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=0492&jmInfoDivCcd=B0"
+          }
+        ]
+      },
+      "officialLinks": [
+        {
+          "kind": "public",
+          "label": "시험문제·예제 문제",
+          "desc": "대한상공회의소 — 컴활 1·2급 공개 예제 문제",
+          "url": "https://license.korcham.net/co/examguide02.do?cd=0103&mm=202"
+        },
+        {
+          "kind": "criteria",
+          "label": "2027~2029 출제기준",
+          "desc": "대한상공회의소 발표 — 2027년 1월 1일 적용",
+          "url": "https://license.korcham.net/customer/materialview.do?cd=01&flag=0103&num=320236&searchType=title"
+        },
+        {
+          "kind": "info",
+          "label": "컴퓨터활용능력 시험안내",
+          "desc": "대한상공회의소 — 과목·문항·합격기준·수수료",
+          "url": "https://license.korcham.net/co/examguide.do?cd=0103"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "국가기술자격 종목 정보(시행처: 대한상공회의소)",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=0492&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "컴퓨터활용능력은 상시검정 문제은행 방식으로 기출문제가 공개되지 않습니다. 대한상공회의소가 공개한 예제 문제와 2027~2029 출제기준에서 범위를 확인하세요."
+    },
+    {
+      "id": "computer-literacy-2",
+      "name": "컴퓨터활용능력 2급",
+      "shortName": "컴활 2급",
+      "field": "사무·회계",
+      "category": "IT·데이터",
+      "emoji": "📊",
+      "color": "#3b82f6",
+      "tagline": "스프레드시트 활용 능력을 평가하는 가장 많이 응시하는 사무 자격",
+      "criteria": {
+        "grade": "2급",
+        "effectiveFrom": "2027-01-01",
+        "effectiveTo": "2029-12-31",
+        "method": "객관식 4지 택일형 · 상시 CBT",
+        "totalQuestions": 40,
+        "timeMinutes": 40,
+        "passScore": 60,
+        "subjectMinScore": 40,
+        "hasSubjectFail": true,
+        "subjects": [
+          {
+            "name": "컴퓨터 일반",
+            "questions": 20,
+            "topics": [
+              "컴퓨터 시스템 활용",
+              "디지털 정보 활용",
+              "컴퓨터 시스템 보호"
+            ]
+          },
+          {
+            "name": "스프레드시트 일반",
+            "questions": 20,
+            "topics": [
+              "응용 프로그램 준비",
+              "데이터 입력",
+              "데이터 계산",
+              "데이터 관리",
+              "차트 활용",
+              "출력 작업",
+              "매크로 활용"
+            ]
+          }
+        ],
+        "changes2027": "2027년 1월 1일부터 2027~2029년 출제기준이 적용된다. 과목·문항·시간·합격기준은 그대로이고, 1과목 '컴퓨터 일반'에서 운영체제가 Windows 10에서 Windows 11로 바뀌며 '인터넷 자료 활용'이 '디지털 정보 활용'으로 개편되었다. '인공지능(AI) 기초 활용'(AI의 이해·원리와 학습 개념·데이터와 기계학습의 이해·활용 사례·한계와 활용 시 유의사항)이 새로 들어가고 '정보 보안 유지'에 '인공지능(AI) 윤리'가 추가되었으며, '멀티미디어 활용' 세부항목은 '최신 정보통신기술 활용'의 멀티미디어 관련 용어로 통합되었다. 실기 운영체제도 Windows 11로 바뀌고 MS Office 2021과 스프레드시트 함수 출제 범위는 그대로다.",
+        "previous": {
+          "effectiveFrom": "2024-01-01",
+          "effectiveTo": "2026-12-31",
+          "subjects": [
+            "컴퓨터 일반",
+            "스프레드시트 일반"
+          ],
+          "totalQuestions": 40,
+          "timeMinutes": 40
+        },
+        "practical": "실기: 스프레드시트 실무 · 컴퓨터 작업형 5문항 이내 · 40분 · 100점 만점에 70점 이상",
+        "passNote": "필기는 과목당 20문항을 100점으로 환산해 과목당 40점 이상, 두 과목 평균 60점 이상이어야 합격한다. 실기는 100점 만점에 70점 이상이어야 한다. 응시자격 제한은 없으며 상시검정(CBT)으로 시행한다.",
+        "sources": [
+          {
+            "label": "대한상공회의소 컴퓨터활용능력 시험안내",
+            "url": "https://license.korcham.net/co/examguide.do?cd=0103"
+          },
+          {
+            "label": "대한상공회의소 2027~2029년 컴퓨터활용능력 출제기준 (2026-06-29 등록)",
+            "url": "https://license.korcham.net/customer/materialview.do?cd=01&flag=0103&num=320236&searchType=title"
+          },
+          {
+            "label": "Q-Net 컴퓨터활용능력 2급 종목 정보",
+            "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=0493&jmInfoDivCcd=B0"
+          }
+        ]
+      },
+      "officialLinks": [
+        {
+          "kind": "public",
+          "label": "시험문제·예제 문제",
+          "desc": "대한상공회의소 — 컴활 1·2급 공개 예제 문제",
+          "url": "https://license.korcham.net/co/examguide02.do?cd=0103&mm=202"
+        },
+        {
+          "kind": "criteria",
+          "label": "2027~2029 출제기준",
+          "desc": "대한상공회의소 발표 — 2027년 1월 1일 적용",
+          "url": "https://license.korcham.net/customer/materialview.do?cd=01&flag=0103&num=320236&searchType=title"
+        },
+        {
+          "kind": "info",
+          "label": "컴퓨터활용능력 시험안내",
+          "desc": "대한상공회의소 — 과목·문항·합격기준·수수료",
+          "url": "https://license.korcham.net/co/examguide.do?cd=0103"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "국가기술자격 종목 정보(시행처: 대한상공회의소)",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=0493&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "컴퓨터활용능력은 상시검정 문제은행 방식으로 기출문제가 공개되지 않습니다. 대한상공회의소가 공개한 예제 문제와 2027~2029 출제기준에서 범위를 확인하세요."
+    },
+    {
+      "id": "electrical-craftsman",
+      "name": "전기기능사",
+      "shortName": "전기기능사",
+      "field": "전기·전자",
+      "category": "전기·설비",
+      "emoji": "🔌",
+      "color": "#b45309",
+      "tagline": "전기이론·전기기기·전기설비의 기초와 배선공사를 다루는 전기 분야 대표 기능사",
+      "criteria": {
+        "grade": "기능사",
+        "effectiveFrom": "2027-01-01",
+        "effectiveTo": "2029-12-31",
+        "method": "객관식 4지 택일형 · CBT",
+        "totalQuestions": 60,
+        "timeMinutes": 60,
+        "passScore": 60,
+        "subjectMinScore": null,
+        "hasSubjectFail": false,
+        "subjects": [
+          {
+            "name": "전기이론·전기기기·전기설비",
+            "officialName": "전기이론, 전기기기, 전기설비",
+            "questions": 60,
+            "topics": [
+              "전기의 성질과 전하에 의한 전기장",
+              "자기의 성질과 전류에 의한 자기장",
+              "전자력과 전자유도",
+              "직류회로",
+              "교류회로",
+              "전류의 열작용과 화학작용",
+              "변압기",
+              "직류기",
+              "유도전동기",
+              "동기기",
+              "정류기 및 제어기기",
+              "보호계전기",
+              "배선재료 및 공구",
+              "전선접속",
+              "배선설비공사 및 전선허용전류 계산",
+              "전선 및 기계기구의 보안공사",
+              "인입선 및 배전선공사",
+              "고압 및 저압 배전반 공사",
+              "특수장소 공사",
+              "전기응용시설 공사"
+            ]
+          }
+        ],
+        "changes2027": "2027년 1월 1일부터 2027~2029년 출제기준이 적용된다. 필기 3영역(전기이론·전기기기·전기설비) 60문항·60분, 100점 만점에 60점 이상(과락 없음)은 그대로다. 주요항목 20개 중 '가공인입선 및 배전선 공사'가 '인입선 및 배전선공사'로 이름이 바뀌고 지중 인입선까지 범위가 넓어졌다. 직류기는 '직류기의 종류 및 특성'으로 세부항목이 통합되었고, 유도전동기는 '유도전동기의 운전 및 특성'으로 바뀌며 '유도전동기의 기동 및 운전 등에 관한 사항'이 새로 들어갔다. 특수장소 공사의 '흥행장'은 '공연장'으로 바뀌었다.",
+        "previous": {
+          "effectiveFrom": "2024-01-01",
+          "effectiveTo": "2026-12-31",
+          "subjects": [
+            "전기이론·전기기기·전기설비"
+          ],
+          "totalQuestions": 60,
+          "timeMinutes": 60
+        },
+        "practical": "실기: 전기설비 작업 · 작업형(4시간 30분 정도) · 100점 만점에 60점 이상",
+        "passNote": "100점 만점에 60점 이상(60문항 중 36문항 이상)이면 합격하며 과목별 과락은 없다. 필기 합격자에게는 합격일부터 2년간 실기 응시 자격이 주어진다.",
+        "sources": [
+          {
+            "label": "Q-Net 전기기능사 종목 정보",
+            "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=7780&jmInfoDivCcd=B0"
+          },
+          {
+            "label": "Q-Net 출제기준 자료실 (전기기능사 2027.1.1~2029.12.31)",
+            "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EC%A0%84%EA%B8%B0%EA%B8%B0%EB%8A%A5%EC%82%AC&schType=T"
+          },
+          {
+            "label": "Q-Net 공개문제 자료실 (전기기능사)",
+            "url": "https://www.q-net.or.kr/cst006.do?id=cst00602&gSite=Q&gId=&artlSeq=5208377&brdId=Q006&code=1204&page=1"
+          }
+        ]
+      },
+      "officialLinks": [
+        {
+          "kind": "public",
+          "label": "큐넷 공개문제",
+          "desc": "큐넷 공개문제 자료실 — 전기기능사 공개문제 파일",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00602&gSite=Q&gId=&artlSeq=5208377&brdId=Q006&code=1204&page=1"
+        },
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 전기기능사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EC%A0%84%EA%B8%B0%EA%B8%B0%EB%8A%A5%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=7780&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "큐넷 공개문제(실기 과제·시험문제)와 출제기준을 공식 페이지에서 확인하세요. 필기 기출문제 원문은 큐넷에서 공개하지 않습니다."
+    },
+    {
+      "id": "electrical-industrial-engineer",
+      "name": "전기산업기사",
+      "shortName": "전기산업기사",
+      "field": "전기·전자",
+      "category": "전기·설비",
+      "emoji": "⚡",
+      "color": "#92400e",
+      "tagline": "전기설비의 계획·설계·시공·유지관리를 다루는 산업기사",
+      "criteria": {
+        "grade": "산업기사",
+        "effectiveFrom": "2027-01-01",
+        "effectiveTo": "2029-12-31",
+        "method": "객관식 4지 택일형 · CBT",
+        "totalQuestions": 100,
+        "timeMinutes": 150,
+        "passScore": 60,
+        "subjectMinScore": 40,
+        "hasSubjectFail": true,
+        "subjects": [
+          {
+            "name": "전기자기학",
+            "questions": 20,
+            "topics": [
+              "진공 중의 정전계",
+              "진공 중의 도체계",
+              "유전체",
+              "전계의 특수 해법 및 전류",
+              "자계",
+              "자성체와 자기회로",
+              "전자유도 및 인덕턴스",
+              "전자계"
+            ]
+          },
+          {
+            "name": "전력공학",
+            "questions": 20,
+            "topics": [
+              "발·변전 일반",
+              "송·배전선로의 전기적 특성",
+              "송·배전방식과 그 설비 및 운용",
+              "계통보호방식 및 설비",
+              "옥내배선",
+              "배전반 및 제어기기의 종류와 특성",
+              "개폐기류의 종류와 특성"
+            ]
+          },
+          {
+            "name": "전기기기",
+            "questions": 20,
+            "topics": [
+              "직류기",
+              "동기기",
+              "전력변환기",
+              "변압기",
+              "유도전동기",
+              "교류정류자기",
+              "제어용 기기 및 보호기기"
+            ]
+          },
+          {
+            "name": "회로이론",
+            "questions": 20,
+            "topics": [
+              "전기회로의 기초",
+              "직류회로",
+              "교류 회로",
+              "비정현파교류",
+              "다상교류",
+              "대칭좌표법",
+              "4단자 및 2단자",
+              "라플라스 변환",
+              "과도현상"
+            ]
+          },
+          {
+            "name": "전기설비기술기준",
+            "questions": 20,
+            "topics": [
+              "총칙",
+              "저압전기설비",
+              "고압·특고압 전기설비",
+              "전기철도설비",
+              "분산형 전원설비"
+            ]
+          }
+        ],
+        "changes2027": "2027년 1월 1일부터 2027~2029년 출제기준이 적용된다. 5과목 100문항·2시간 30분 구성과 과목당 40점·평균 60점 합격기준이 그대로 유지되고, 세부항목 이름의 표현 손질만 있었다. 전기설비기술기준·한국전기설비규정(KEC)은 시험일 기준 최신 고시 내용을 적용한다. 전기기사와 달리 4과목이 '회로이론'이며 제어공학은 포함되지 않는다.",
+        "previous": {
+          "effectiveFrom": "2024-01-01",
+          "effectiveTo": "2026-12-31",
+          "subjects": [
+            "전기자기학",
+            "전력공학",
+            "전기기기",
+            "회로이론",
+            "전기설비기술기준"
+          ],
+          "totalQuestions": 100,
+          "timeMinutes": 150
+        },
+        "practical": "실기: 전기설비설계 및 관리 · 필답형 2시간 · 100점 만점에 60점 이상",
+        "passNote": "과목당 20문항을 100점으로 환산해 40점 이상, 전 과목 평균 60점 이상이어야 합격한다. 과목 하나라도 40점 미만이면 평균이 60점을 넘어도 불합격이다.",
+        "sources": [
+          {
+            "label": "Q-Net 전기산업기사 종목 정보",
+            "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=2140&jmInfoDivCcd=B0"
+          },
+          {
+            "label": "Q-Net 출제기준 자료실 (전기산업기사 2027.1.1~2029.12.31)",
+            "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EC%A0%84%EA%B8%B0%EC%82%B0%EC%97%85%EA%B8%B0%EC%82%AC&schType=T"
+          }
+        ]
+      },
+      "officialLinks": [
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 전기산업기사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EC%A0%84%EA%B8%B0%EC%82%B0%EC%97%85%EA%B8%B0%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=2140&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "기사·산업기사 필기 기출문제는 큐넷에서 공개하지 않습니다. 큐넷 공식 출제기준과 종목 정보(시험일정·합격기준·검정현황)에서 범위를 확인하세요."
+    },
+    {
+      "id": "baking-craftsman",
+      "name": "제빵기능사",
+      "shortName": "제빵기능사",
+      "field": "조리·외식",
+      "category": "생활·조리",
+      "emoji": "🍞",
+      "color": "#a16207",
+      "tagline": "빵류 재료·제조·위생관리를 다루는 제과제빵 분야 대표 기능사",
+      "criteria": {
+        "grade": "기능사",
+        "effectiveFrom": "2026-01-01",
+        "effectiveTo": "2027-12-31",
+        "method": "객관식 4지 택일형 · CBT",
+        "totalQuestions": 60,
+        "timeMinutes": 60,
+        "passScore": 60,
+        "subjectMinScore": null,
+        "hasSubjectFail": false,
+        "subjects": [
+          {
+            "name": "빵류 재료, 제조 및 위생관리",
+            "officialName": "빵류 재료, 제조 및 위생관리",
+            "questions": 60,
+            "topics": [
+              "제과·제빵 재료 준비",
+              "빵류 제품 제조",
+              "제품저장관리",
+              "위생안전관리"
+            ]
+          }
+        ],
+        "changes2027": "2026년 1월 1일부터 2027년 12월 31일까지 적용되는 현행 출제기준으로, 2027년에도 1과목(빵류 재료, 제조 및 위생관리) 60문항·60분이 유지된다. 주요항목은 제과·제빵 재료 준비, 빵류 제품 제조, 제품저장관리, 위생안전관리 4개이며 별도의 과목별 과락은 없다.",
+        "previous": {
+          "effectiveFrom": "2023-01-01",
+          "effectiveTo": "2025-12-31",
+          "subjects": [
+            "빵류 재료, 제조 및 위생관리"
+          ],
+          "totalQuestions": 60,
+          "timeMinutes": 60
+        },
+        "practical": "실기: 제빵 실무 · 작업형(2~4시간 정도) · 100점 만점에 60점 이상",
+        "passNote": "100점 만점에 60점 이상(60문항 중 36문항 이상)이면 합격하며 과목별 과락은 없다. 상시검정(CBT)으로 시행된다.",
+        "sources": [
+          {
+            "label": "Q-Net 제빵기능사 종목 정보",
+            "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=7893&jmInfoDivCcd=B0"
+          },
+          {
+            "label": "Q-Net 출제기준 자료실 (제빵기능사 2026.1.1~2027.12.31)",
+            "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EC%A0%9C%EB%B9%B5%EA%B8%B0%EB%8A%A5%EC%82%AC&schType=T"
+          },
+          {
+            "label": "Q-Net 공개문제 자료실 (제빵기능사 2026년도)",
+            "url": "https://www.q-net.or.kr/cst006.do?id=cst00602&gSite=Q&gId=&artlSeq=5250955&brdId=Q006&code=1204&page=1"
+          }
+        ]
+      },
+      "officialLinks": [
+        {
+          "kind": "public",
+          "label": "큐넷 공개문제",
+          "desc": "큐넷 공개문제 자료실 — 제빵기능사 공개문제 파일",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00602&gSite=Q&gId=&artlSeq=5250955&brdId=Q006&code=1204&page=1"
+        },
+        {
+          "kind": "criteria",
+          "label": "큐넷 출제기준",
+          "desc": "출제기준 자료실 — 제빵기능사 검색",
+          "url": "https://www.q-net.or.kr/cst006.do?id=cst00601&code=1202&gSite=Q&gId=&schText=%EC%A0%9C%EB%B9%B5%EA%B8%B0%EB%8A%A5%EC%82%AC&schType=T"
+        },
+        {
+          "kind": "info",
+          "label": "큐넷 종목 정보",
+          "desc": "시험일정·합격기준·검정현황",
+          "url": "https://www.q-net.or.kr/crf005.do?id=crf00503s01&jmCd=7893&jmInfoDivCcd=B0"
+        }
+      ],
+      "officialNote": "큐넷 공개문제(실기 과제·시험문제)와 출제기준을 공식 페이지에서 확인하세요. 필기 기출문제 원문은 큐넷에서 공개하지 않습니다."
     }
   ],
   "categories": [

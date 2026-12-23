@@ -446,6 +446,13 @@
         '</div>';
     }).join('');
     var gisaCount = certs.filter(function (c) { return c.criteria.grade === '기사'; }).length;
+    var sanCount = certs.filter(function (c) { return c.criteria.grade === '산업기사'; }).length;
+    var funcCount = certs.filter(function (c) { return c.criteria.grade === '기능사'; }).length;
+    var otherCount = certs.length - gisaCount - sanCount - funcCount;
+    var gradeSummary = '기사 ' + gisaCount +
+      (sanCount ? ' · 산업기사 ' + sanCount : '') +
+      (funcCount ? ' · 기능사 ' + funcCount : '') +
+      (otherCount ? ' · 기타 ' + otherCount : '');
 
     return '<section class="hero">' +
       '<div class="hero-copy">' +
@@ -453,7 +460,7 @@
       '<h1>' + certs.length + '개 국가기술자격,<br>한 곳에서 실전처럼 풀어보세요</h1>' +
       '<p class="lead">큐넷 공식 출제기준의 과목과 주요항목에 맞춰 직접 만든 4지선다 모의고사입니다. 종목명·분야 검색과 분야별 필터로 원하는 자격증을 찾고, 타이머·즉시 채점·보기별 해설·오답노트·종목별 추천 교재까지 한 화면에서 이어집니다.</p>' +
       '<div class="hero-stats">' +
-      '<div class="hero-stat"><strong>' + certs.length + '종목</strong><span>기사 ' + gisaCount + ' · 기능사 ' + (certs.length - gisaCount) + '</span></div>' +
+      '<div class="hero-stat"><strong>' + certs.length + '종목</strong><span>' + esc(gradeSummary) + '</span></div>' +
       '<div class="hero-stat"><strong>' + totalQ + '문항</strong><span>종목별 자체 창작 샘플</span></div>' +
       '<div class="hero-stat"><strong>' + wc + '개</strong><span>내 오답노트에 저장됨</span></div>' +
       '</div>' +
@@ -514,6 +521,25 @@
   /* ------------------------------------------------------------------------
      CERT DETAIL / SETUP
      ------------------------------------------------------------------------ */
+  var OFFICIAL_ICONS = { public: '📝', criteria: '📋', info: '🏛️', exam: '📝' };
+
+  function renderOfficialLinks(cert) {
+    var links = cert.officialLinks || [];
+    if (!links.length) return '';
+    var items = links.map(function (l) {
+      return '<a class="official-link" data-kind="' + esc(l.kind) + '" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="official-icon" aria-hidden="true">' + (OFFICIAL_ICONS[l.kind] || '🔗') + '</span>' +
+        '<span class="official-text"><strong>' + esc(l.label) + '</strong><small>' + esc(l.desc) + '</small></span>' +
+        '<span class="official-go" aria-hidden="true">바로가기 ↗</span>' +
+        '</a>';
+    }).join('');
+    return '<section class="block-card official-card" id="official-links">' +
+      '<div class="block-head"><h2>공식 기출·공개문제 바로가기</h2><p>큐넷·시행기관 공식 페이지로 새 창에서 열립니다.</p></div>' +
+      '<div class="official-links">' + items + '</div>' +
+      (cert.officialNote ? '<p class="setup-note official-note">' + esc(cert.officialNote) + '</p>' : '') +
+      '</section>';
+  }
+
   function renderCert(certId) {
     var cert = certById(certId);
     if (!cert) return renderNotFound();
@@ -562,6 +588,7 @@
       '</div>' +
       '</section>' +
       renderAd('certTop') +
+      renderOfficialLinks(cert) +
       '<section class="block-card">' +
       '<div class="block-head"><h2>공식 출제기준</h2><p>출처: ' + sourceLinks + '</p></div>' +
       '<div class="table-wrap"><table class="subj-table">' +
