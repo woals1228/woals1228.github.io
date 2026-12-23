@@ -124,7 +124,7 @@ def verify_home(pg, base: str) -> None:
     check(pg.locator(".ad-placeholder[data-ad-key='homeBottom']").count() == 1, "홈 하단 애드센스 슬롯 자리(homeBottom)")
     check(pg.locator("#navWrongBadge").is_hidden(), "오답 0개일 때 배지 숨김")
     hero = pg.locator(".hero-stats").inner_text()
-    check("15종목" in hero and "302문항" in hero, f"히어로 통계에 15종목·302문항 표시 ({hero.replace(chr(10), ' ')})")
+    check("15종목" in hero and "453문항" in hero, f"히어로 통계에 15종목·453문항 표시 ({hero.replace(chr(10), ' ')})")
     check("15개 국가기술자격" in pg.locator(".hero h1").inner_text(), "히어로 제목에 15개 종목 표시")
     shot(pg, "01-home-desktop.png")
     shot(pg, "01b-home-desktop-full.png", full_page=True)
@@ -310,10 +310,10 @@ def verify_cert_pages(pg, base: str) -> None:
 
     # 2026-12-22 문항 확충: 종목별 문항 뱅크·화면 표기 확인
     total_loaded = pg.evaluate("() => Object.values(window.__CERT_CBT_DATA__.questions).reduce((a, b) => a + b.length, 0)")
-    check(total_loaded == 302, f"전체 문항 뱅크 302문항 로드 (실제 {total_loaded})")
+    check(total_loaded == 453, f"전체 문항 뱅크 453문항 로드 (실제 {total_loaded})")
     expanded = {
         "info-engineer": 37, "electrical-engineer": 37, "industrial-safety-engineer": 37,
-        "disaster-prevention-engineer": 37, "architectural-engineer": 30,
+        "disaster-prevention-engineer": 100, "civil-engineer": 100, "architectural-engineer": 30,
         "fire-protection-electrical-engineer": 20, "fire-protection-mechanical-engineer": 20,
     }
     for cid, n in expanded.items():
@@ -446,7 +446,7 @@ def verify_disaster_practice(pg, base: str) -> None:
     pg.wait_for_selector(".q-panel")
     check("연습 · 즉시 채점" in pg.locator(".exam-top").inner_text(), "상단 바에 '연습 · 즉시 채점' 표시")
     qs = pg.evaluate("window.__CERT_CBT_DATA__.questions['disaster-prevention-engineer']")
-    check(len(qs) == 37 and qs[0]["subject"] == "재난관리", "방재기사 37문항 로드")
+    check(len(qs) == 100 and qs[0]["subject"] == "재난관리", "방재기사 100문항 로드")
     # 1번 문항에 일부러 오답 선택
     wrong_pick = (qs[0]["answerIndex"] + 1) % 4
     pg.locator(".q-panel button[data-action='select-option']").nth(wrong_pick).click()
@@ -487,7 +487,7 @@ def verify_disaster_practice(pg, base: str) -> None:
     pg.wait_for_timeout(150)
     check(pg.locator(".score-num").inner_text().replace("\n", "").startswith("100"), "연습 모드 결과 100점")
     check(pg.locator(".verdict").inner_text().strip() == "합격", "연습 모드 결과 합격 배지")
-    check(pg.locator(".review-item").count() == 37 and pg.locator(".review-item.wrong").count() == 0, "연습 모드 결과: 37문항 모두 정답")
+    check(pg.locator(".review-item").count() == 100 and pg.locator(".review-item.wrong").count() == 0, "연습 모드 결과: 100문항 모두 정답")
     check(pg.locator(".bd-row").count() == 4, "방재기사 과목별 성적 4과목")
     first_book_id = pg.locator(".book-card").first.get_attribute("data-book-id")
     check(first_book_id == "disaster-general-1", f"100점(약점 과목 없음) 시 종목 대표 교재 노출 ({first_book_id})")

@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-ID_RE = re.compile(r"^[a-z]{2}-\d{2}$")
+ID_RE = re.compile(r"^[a-z]{2}-\d{2,3}$")
 MIN_PER_CERT = 10
 MIN_PER_SUBJECT = 2
 EXPECTED_CERT_COUNT = 15
