@@ -458,7 +458,7 @@
       '<div class="hero-copy">' +
       '<span class="eyebrow">2027년 출제기준 반영 · 자체 제작 모의고사</span>' +
       '<h1>' + certs.length + '개 국가기술자격,<br>한 곳에서 실전처럼 풀어보세요</h1>' +
-      '<p class="lead">큐넷 공식 출제기준의 과목과 주요항목에 맞춰 직접 만든 4지선다 모의고사입니다. 종목명·분야 검색과 분야별 필터로 원하는 자격증을 찾고, 타이머·즉시 채점·보기별 해설·오답노트·종목별 추천 교재까지 한 화면에서 이어집니다.</p>' +
+      '<p class="lead">큐넷·시행기관 공식 출제기준의 과목과 주요항목에 맞춰 직접 만든 4지선다 모의고사입니다. 종목명·분야 검색과 분야별 필터로 원하는 자격증을 찾고, 타이머·즉시 채점·보기별 해설·오답노트·종목별 추천 교재까지 한 화면에서 이어집니다.</p>' +
       '<div class="hero-stats">' +
       '<div class="hero-stat"><strong>' + certs.length + '종목</strong><span>' + esc(gradeSummary) + '</span></div>' +
       '<div class="hero-stat"><strong>' + totalQ + '문항</strong><span>종목별 자체 창작 샘플</span></div>' +
