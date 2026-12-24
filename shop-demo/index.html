@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>온기 베이커리 카페 | QR 메뉴판 · 고양 덕양구 도래울</title>
+  <meta name="description" content="고양시 덕양구 도래울, 매일 아침 굽는 수제 빵과 직접 내린 커피가 있는 온기 베이커리 카페. QR 메뉴판으로 메뉴와 가격을 바로 확인하세요.">
+  <meta name="theme-color" content="#3b2a1e">
+  <meta property="og:title" content="온기 베이커리 카페 | QR 메뉴판">
+  <meta property="og:description" content="매일 아침 굽는 빵과 천천히 내린 커피, 도래울 골목의 작은 온기.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero-store.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b5622f'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23fff8ee' font-family='Georgia,serif'%3E온%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#menu">메뉴판으로 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="온기 베이커리 카페 맨 위로">
+        <span class="brand-mark">온기</span>
+        <span class="brand-sub">BAKERY CAFE</span>
+      </a>
+      <nav class="nav" aria-label="주요 섹션">
+        <a href="#menu">메뉴</a>
+        <a href="#qr">QR</a>
+        <a href="#visit">오시는 길</a>
+        <a href="#inquiry">제작 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 히어로 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-img" src="assets/hero-store.jpg" alt="따뜻한 조명이 켜진 온기 베이커리 카페 매장 외관" width="1024" height="640" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <span class="chip">제작 사례 샘플 · 가상 브랜드</span>
+        <p class="hero-kicker" id="hero-kicker">덕양구 도래울 · 수제 베이커리 카페</p>
+        <h1 id="hero-title">온기 베이커리 카페</h1>
+        <p class="hero-tagline" id="hero-tagline">매일 아침 굽는 빵과 천천히 내린 커피,<br>도래울 골목의 작은 온기.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">메뉴판 보기</a>
+          <a class="btn btn-ghost" href="#qr">QR 메뉴판</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 한눈에 보기 -->
+    <section class="quickbar" aria-label="매장 한눈에 보기">
+      <div class="wrap quick-grid">
+        <div class="quick">
+          <span class="quick-ico" aria-hidden="true">🕗</span>
+          <div><strong>영업시간</strong><span id="quick-hours">08:00 – 21:00</span></div>
+        </div>
+        <div class="quick">
+          <span class="quick-ico" aria-hidden="true">📍</span>
+          <div><strong>위치</strong><span id="quick-address">덕양구 도래울로 00</span></div>
+        </div>
+        <div class="quick">
+          <span class="quick-ico" aria-hidden="true">🅿️</span>
+          <div><strong>주차</strong><span id="quick-parking">매장 앞 3대</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 메뉴판 -->
+    <section id="menu" class="section menu-section">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">MENU</p>
+          <h2>대표 메뉴판</h2>
+          <p class="sec-desc">탭을 눌러 카테고리별 메뉴를 확인하세요. <span class="sample-mark">가격·메뉴는 샘플입니다.</span></p>
+        </header>
+        <div class="tabs" role="tablist" aria-label="메뉴 카테고리" id="menu-tabs"></div>
+        <div class="menu-panel" id="menu-panel" role="tabpanel" tabindex="0" aria-live="polite">
+          <noscript><p class="empty">메뉴를 보려면 자바스크립트를 켜 주세요.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- QR 메뉴판 -->
+    <section id="qr" class="section qr-section">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">QR MENU</p>
+          <h2>테이블 QR 메뉴판</h2>
+          <p class="sec-desc">테이블에 세워 두는 QR 카드·포스터입니다. 지금 이 페이지 주소를 그대로 담았습니다.</p>
+        </header>
+        <div class="qr-layout">
+          <div class="qr-card">
+            <div class="qr-frame" id="qr-box" role="img" aria-label="온기 베이커리 카페 메뉴판 QR 코드"></div>
+            <p class="qr-caption" id="qr-caption">카메라로 스캔하면 바로 이 메뉴판이 열립니다.</p>
+            <p class="qr-url" id="qr-url"></p>
+          </div>
+          <div class="qr-side">
+            <h3>이렇게 활용하세요</h3>
+            <ul class="check-list">
+              <li>테이블 위 QR 카드 하나로 종이 메뉴판을 대신합니다.</li>
+              <li>메뉴·가격이 바뀌면 <code>menu.json</code>만 수정하면 바로 반영됩니다.</li>
+              <li>인쇄용 QR 포스터(A4)로 뽑아 카운터·테이블에 붙일 수 있습니다.</li>
+            </ul>
+            <div class="qr-actions">
+              <button class="btn btn-primary" id="qr-print" type="button">QR 포스터 인쇄</button>
+              <button class="btn btn-outline" id="qr-download" type="button">QR 이미지 저장</button>
+            </div>
+            <p class="fine-print">QR은 현재 페이지 주소를 기준으로 브라우저에서 즉석 생성됩니다. 주소가 바뀌면 QR도 자동으로 바뀝니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 오시는 길 -->
+    <section id="visit" class="section visit-section">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">VISIT</p>
+          <h2>영업시간 · 오시는 길</h2>
+        </header>
+        <div class="visit-grid">
+          <div class="visit-card">
+            <h3>영업시간</h3>
+            <dl class="hours" id="hours-list"></dl>
+            <p class="hours-note" id="hours-note"></p>
+          </div>
+          <div class="visit-card map-card">
+            <img src="assets/store-square.jpg" alt="온기 베이커리 카페 매장 외관과 테라스" width="640" height="640" loading="lazy">
+            <div class="visit-info">
+              <h3>매장 위치</h3>
+              <p class="addr" id="shop-address">경기도 고양시 덕양구 도래울로 00</p>
+              <p class="muted" id="shop-address-detail">1층 (가상 주소 · 샘플)</p>
+              <p class="muted" id="shop-transit">원흥역 3번 출구 도보 7분</p>
+              <div class="map-actions">
+                <a class="btn btn-small btn-outline" id="naver-map-link" href="https://map.naver.com/" target="_blank" rel="noopener">네이버 지도</a>
+                <a class="btn btn-small btn-outline" id="kakao-map-link" href="https://map.kakao.com/" target="_blank" rel="noopener">카카오맵</a>
+                <button class="btn btn-small btn-outline" id="copy-address" type="button">주소 복사</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>주차 안내</h3>
+            <p id="shop-parking">매장 앞 3대 / 인근 공영주차장 1시간 무료</p>
+          </div>
+          <div class="info-card">
+            <h3>전화 문의</h3>
+            <p><a id="shop-phone-link" href="tel:0507-0000-0000">0507-0000-0000</a></p>
+            <p class="muted small">단체 주문·케이크 예약 환영</p>
+          </div>
+          <div class="info-card">
+            <h3>온라인 채널 <span class="sample-tag">샘플</span></h3>
+            <div class="sns-actions">
+              <a class="btn btn-small btn-outline" id="instagram-link" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+              <a class="btn btn-small btn-outline" id="smartplace-link" href="https://map.naver.com/" target="_blank" rel="noopener">스마트플레이스</a>
+            </div>
+            <p class="muted small" id="sns-handle"></p>
+          </div>
+        </div>
+        <p class="sample-notice" id="sample-notice">이 페이지는 제작 사례용 샘플이며, 상호·주소·전화번호·SNS 계정은 모두 가상의 예시입니다.</p>
+      </div>
+    </section>
+
+    <!-- 제작 문의 -->
+    <section id="inquiry" class="inquiry-section" aria-labelledby="inquiry-title">
+      <div class="wrap inquiry-inner">
+        <div class="inquiry-copy">
+          <p class="kicker light" id="inquiry-kicker">FOR SHOP OWNERS</p>
+          <h2 id="inquiry-title">이런 홈페이지 · QR 메뉴판,<br>우리 가게에도 필요하세요?</h2>
+          <p class="inquiry-desc" id="inquiry-desc">동네 카페·베이커리·음식점을 위한 모바일 원페이지 홈페이지와 QR 메뉴판을 만들어 드립니다.</p>
+          <p class="inquiry-note" id="inquiry-note">이메일 또는 DM으로 매장 이름과 원하시는 구성을 보내 주시면 1~2일 안에 시안을 보내 드립니다.</p>
+        </div>
+        <div class="price-card">
+          <p class="price-label" id="inquiry-price-label">기본 제작</p>
+          <p class="price-value" id="inquiry-price">5만 원~</p>
+          <p class="price-note" id="inquiry-price-note">구성·페이지 수에 따라 5~10만 원 · 유지보수 별도 협의</p>
+          <ul class="check-list light" id="inquiry-includes"></ul>
+          <a class="btn btn-light" id="inquiry-mail" href="mailto:wjswoals1228@naver.com?subject=%5B%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98%5D">이메일로 제작 문의하기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">온기 베이커리 카페 <span>ONGI BAKERY CAFE</span></p>
+      <p class="footer-note">본 페이지는 홈페이지·QR 메뉴판 제작 사례를 위한 샘플이며 실제 매장이 아닙니다. · © 2026</p>
+    </div>
+  </footer>
+
+  <!-- 인쇄용 QR 포스터 (화면에서는 숨김) -->
+  <div class="print-poster" id="print-poster" aria-hidden="true">
+    <div class="poster-inner">
+      <p class="poster-kicker">QR MENU</p>
+      <p class="poster-title" id="poster-name">온기 베이커리 카페</p>
+      <p class="poster-tagline">테이블에서 QR을 스캔하고<br>메뉴를 확인하세요</p>
+      <div class="poster-qr" id="poster-qr"></div>
+      <p class="poster-url" id="poster-url"></p>
+      <p class="poster-foot" id="poster-foot">카메라로 QR을 비추면 메뉴판이 바로 열립니다</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
